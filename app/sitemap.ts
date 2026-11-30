@@ -1,9 +1,16 @@
 import type { MetadataRoute } from "next";
+import { PROJECTS } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://mygrafixmedia.com";
 
   return [
+    ...PROJECTS.map((project) => ({
+      url: `${baseUrl}/work/${project.id}`,
+      lastModified: "2026-11-30",
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     {
       url: baseUrl,
       lastModified: "2026-09-11",

@@ -8,50 +8,9 @@ import { ThemeProjectImage } from "@/components/ui/ThemeProjectImage";
 import { PointerShift } from "@/components/motion/Pointer";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { EASE, VIEWPORT } from "@/lib/motion";
+import { PROJECTS, type Project } from "@/lib/projects";
 
-// Featured projects on homepage
-const projects = [
-  {
-    id: "brand-identity-platform",
-    title: "Brand Identity & Digital Platform",
-    client: "Featured Project",
-    category: "Design · Digital",
-    description:
-      "Complete brand system and website. Logo design through a fully responsive site, all working together visually.",
-    image: "/images/projects/brand-identity-website.svg",
-    href: "/work/brand-identity-platform",
-  },
-  {
-    id: "ecommerce-platform",
-    title: "E-commerce Experience",
-    client: "Featured Project",
-    category: "Digital",
-    description:
-      "Online store built for speed and sales. Fast checkout, inventory management that works, built-in analytics.",
-    image: "/images/projects/ecommerce-platform.svg",
-    href: "/work/ecommerce-platform",
-  },
-  {
-    id: "ai-automation-system",
-    title: "AI Workflow Automation",
-    client: "Featured Project",
-    category: "Intelligence",
-    description:
-      "Automation system that handles repetitive work. AI agents for customer service, data processing, and reports. Saves hundreds of hours monthly.",
-    image: "/images/projects/ai-automation-dashboard.svg",
-    href: "/work/ai-automation-system",
-  },
-  {
-    id: "crm-platform",
-    title: "CRM Dashboard Platform",
-    client: "Featured Project",
-    category: "Digital · Intelligence",
-    description:
-      "Custom CRM with data visualization, customer insights, automated workflows, and lead scoring powered by machine learning.",
-    image: "/images/projects/crm-dashboard.svg",
-    href: "/work/crm-platform",
-  },
-];
+const projects = PROJECTS.filter((project) => project.featured).slice(0, 4);
 
 /**
  * LEVEL 2 — the gallery.
@@ -117,26 +76,28 @@ export function SelectedWork() {
   );
 }
 
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: (typeof projects)[number];
-  index: number;
-}) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [isHovered, setIsHovered] = useState(false);
 
   const isEven = index % 2 === 0;
+  const isExternal = Boolean(project.url);
+  const href = project.url ?? `/work/${project.id}`;
 
   return (
     <Reveal distance={22}>
       <div>
         <Link
-          href={project.href}
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noreferrer" : undefined}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           className="group block"
-          aria-label={`View ${project.title} case study`}
+          aria-label={
+            isExternal
+              ? `Visit ${project.title} website`
+              : `View ${project.title} case study`
+          }
         >
           <div
             className={`grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12 ${
@@ -159,7 +120,7 @@ function ProjectCard({
                     <ThemeProjectImage
                       src={project.image}
                       alt={`${project.title} - ${project.description}`}
-                      className="object-contain p-6"
+                      className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
                     />
                   </motion.div>
@@ -200,7 +161,7 @@ function ProjectCard({
 
               <RevealItem>
                 <div className="mono-label flex items-center gap-2 text-foreground">
-                  <span>View Case Study</span>
+                  <span>{isExternal ? "Visit Website" : "View Case Study"}</span>
                   <motion.svg
                     width="14"
                     height="14"

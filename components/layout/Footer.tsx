@@ -43,6 +43,14 @@ export function Footer() {
             <p className="max-w-md text-sm text-subtle">
               Design · Digital · Intelligence
             </p>
+            <p className="mt-3 max-w-md text-sm">
+              <a
+                href="https://dashboard.mygrafixmedia.com/"
+                className="text-muted transition-colors duration-200 hover:text-accent-brand"
+              >
+                My Business OS — business management software
+              </a>
+            </p>
           </div>
 
           {/* Links Sections */}

@@ -10,79 +10,7 @@ import { ThemeProjectImage } from "@/components/ui/ThemeProjectImage";
 import { PointerShift } from "@/components/motion/Pointer";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { EASE, VIEWPORT } from "@/lib/motion";
-
-const allProjects = [
-  {
-    id: "brand-identity-platform",
-    title: "Brand Identity & Digital Platform",
-    client: "Premium Retail Brand",
-    category: "Design · Digital",
-    description:
-      "Complete brand system and digital presence. From logo design to fully responsive website, creating a cohesive identity that stands out in a competitive market.",
-    image: "/images/projects/brand-identity-website.svg",
-    year: "2026",
-  },
-  {
-    id: "ecommerce-platform",
-    title: "E-commerce Experience",
-    client: "Online Retailer",
-    category: "Digital",
-    description:
-      "High-performance e-commerce platform built for scale and conversion. Custom shopping experience with seamless checkout, inventory management, and analytics.",
-    image: "/images/projects/ecommerce-platform.svg",
-    year: "2026",
-  },
-  {
-    id: "ai-automation-system",
-    title: "AI Workflow Automation",
-    client: "Technology Company",
-    category: "Intelligence",
-    description:
-      "Intelligent automation system that handles repetitive tasks and saves hundreds of hours monthly. Custom AI agents for customer service, data processing, and reporting.",
-    image: "/images/projects/ai-automation-dashboard.svg",
-    year: "2026",
-  },
-  {
-    id: "mobile-app-development",
-    title: "Mobile Application",
-    client: "Tech Startup",
-    category: "Digital",
-    description:
-      "Native mobile application with seamless user experience. Built for iOS and Android with offline capabilities, push notifications, and real-time sync.",
-    image: "/images/projects/mobile-app.svg",
-    year: "2026",
-  },
-  {
-    id: "brand-guidelines-system",
-    title: "Brand Guidelines & Identity System",
-    client: "Growing Business",
-    category: "Design",
-    description:
-      "Comprehensive brand guidelines system covering logo usage, typography, color palette, imagery style, and application examples across all touchpoints.",
-    image: "/images/projects/brand-guidelines.svg",
-    year: "2026",
-  },
-  {
-    id: "crm-platform",
-    title: "CRM Dashboard Platform",
-    client: "Sales Organization",
-    category: "Digital · Intelligence",
-    description:
-      "Custom CRM platform with data visualization, customer insights, automated workflows, and intelligent lead scoring powered by machine learning.",
-    image: "/images/projects/crm-dashboard.svg",
-    year: "2025",
-  },
-  {
-    id: "landing-page-optimization",
-    title: "High-Converting Landing Page",
-    client: "B2B Software Company",
-    category: "Digital",
-    description:
-      "Conversion-optimized landing page with A/B testing, performance optimization, and strategic copywriting that increased conversions by 340%.",
-    image: "/images/projects/landing-page.svg",
-    year: "2025",
-  },
-];
+import { PROJECTS, type Project } from "@/lib/projects";
 
 export default function WorkPage() {
   return (
@@ -97,8 +25,9 @@ export default function WorkPage() {
                 impossible to ignore.
               </h1>
               <p className="max-w-3xl text-lg leading-relaxed text-muted md:text-xl">
-                From brand identities to AI automation, we build complete systems
-                that help ambitious businesses stand out and work smarter.
+                Real websites, platforms and brand systems built for ambitious
+                businesses. Explore the work and visit the live projects where
+                they are public.
               </p>
             </Reveal>
           </div>
@@ -113,11 +42,11 @@ export default function WorkPage() {
                   Recent Projects
                 </h2>
               </div>
-              <span className="mono-label text-subtle">{allProjects.length} projects</span>
+              <span className="mono-label text-subtle">{PROJECTS.length} projects</span>
             </Reveal>
 
             <div className="space-y-20 md:space-y-28">
-              {allProjects.map((project, index) => (
+              {PROJECTS.map((project, index) => (
                 <ProjectCard key={project.id} project={project} index={index} />
               ))}
             </div>
@@ -149,24 +78,26 @@ export default function WorkPage() {
   );
 }
 
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: (typeof allProjects)[number];
-  index: number;
-}) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [isHovered, setIsHovered] = useState(false);
   const isEven = index % 2 === 0;
+  const isExternal = Boolean(project.url);
+  const href = project.url ?? `/work/${project.id}`;
 
   return (
     <Reveal distance={22}>
       <Link
-        href={`/work/${project.id}`}
+        href={href}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noreferrer" : undefined}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className="group block"
-        aria-label={`View ${project.title} case study`}
+        aria-label={
+          isExternal
+            ? `Visit ${project.title} website`
+            : `View ${project.title} case study`
+        }
       >
         <div
           className={`grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12 ${
@@ -188,7 +119,7 @@ function ProjectCard({
                   <ThemeProjectImage
                     src={project.image}
                     alt={`${project.title} - ${project.description}`}
-                    className="object-contain p-6"
+                    className="object-cover"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
                   />
                 </motion.div>
@@ -228,14 +159,24 @@ function ProjectCard({
               <div className="flex items-center gap-4 pt-1">
                 <span className="mono-label text-subtle">{project.year}</span>
                 <span className="mono-label flex items-center gap-2 text-foreground transition-colors duration-200 group-hover:text-accent-brand">
-                  View Case Study
-                  <motion.span
-                    aria-hidden="true"
+                  {isExternal ? "Visit Website" : "View Case Study"}
+                  <motion.svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
                     animate={isHovered ? { x: 3 } : { x: 0 }}
                     transition={{ duration: 0.25 }}
+                    aria-hidden="true"
                   >
-                    →
-                  </motion.span>
+                    <path
+                      d="M3 8H13M13 8L9 4M13 8L9 12"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </motion.svg>
                 </span>
               </div>
             </RevealItem>
