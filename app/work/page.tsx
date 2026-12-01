@@ -81,23 +81,15 @@ export default function WorkPage() {
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [isHovered, setIsHovered] = useState(false);
   const isEven = index % 2 === 0;
-  const isExternal = Boolean(project.url);
-  const href = project.url ?? `/work/${project.id}`;
 
   return (
     <Reveal distance={22}>
       <Link
-        href={href}
-        target={isExternal ? "_blank" : undefined}
-        rel={isExternal ? "noreferrer" : undefined}
+        href={`/work/${project.id}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className="group block"
-        aria-label={
-          isExternal
-            ? `Visit ${project.title} website`
-            : `View ${project.title} case study`
-        }
+        aria-label={`View ${project.title} case study`}
       >
         <div
           className={`grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12 ${
@@ -159,7 +151,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               <div className="flex items-center gap-4 pt-1">
                 <span className="mono-label text-subtle">{project.year}</span>
                 <span className="mono-label flex items-center gap-2 text-foreground transition-colors duration-200 group-hover:text-accent-brand">
-                  {isExternal ? "Visit Website" : "View Case Study"}
+                  View Case Study
                   <motion.svg
                     width="14"
                     height="14"

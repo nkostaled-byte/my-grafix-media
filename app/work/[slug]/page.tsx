@@ -53,17 +53,20 @@ export default async function CaseStudyPage({
               <div className="lg:col-span-4 lg:pb-2">
                 <p className="mb-2 text-sm text-subtle">Client</p>
                 <p className="text-lg text-muted">{project.client}</p>
-                {project.url && (
-                  <Button
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    variant="secondary"
-                    className="mt-5"
-                  >
-                    Visit live website
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {project.url && (
+                    <Button
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Visit Website
+                    </Button>
+                  )}
+                  <Button href="/contact" variant="secondary">
+                    Start a Project
                   </Button>
-                )}
+                </div>
               </div>
             </div>
           </div>
@@ -85,6 +88,32 @@ export default async function CaseStudyPage({
               ? "Live project — visit the website to explore the full experience."
               : "Selected project visual."}
           </p>
+        </section>
+
+        <section className="section-spacing container-padding">
+          <div className="mx-auto max-w-[1600px]">
+            <div className="mb-8 flex items-end justify-between gap-6 border-b border-border pb-6">
+              <p className="kicker text-muted">Project gallery</p>
+              <span className="mono-label text-subtle">
+                {project.gallery.length} views
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {project.gallery.map((src, index) => (
+                <div
+                  key={src}
+                  className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-border bg-background"
+                >
+                  <ThemeProjectImage
+                    src={src}
+                    alt={`${project.title} detail ${index + 1}`}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="section-spacing container-padding">

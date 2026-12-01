@@ -5,6 +5,7 @@ export interface Project {
   category: string;
   description: string;
   image: string;
+  gallery: string[];
   year: string;
   url?: string;
   featured?: boolean;
@@ -27,6 +28,11 @@ export const PROJECTS: Project[] = [
     description:
       "A full business operating system for bookings, POS, orders, inventory, invoicing, customers and reporting.",
     image: "/images/projects/my-business-os.webp",
+    gallery: [
+      "/images/projects/my-business-os-pricing.webp",
+      "/images/projects/my-business-os-features.webp",
+      "/images/projects/my-business-os-hosting.webp",
+    ],
     year: "2026",
     url: "https://dashboard.mygrafixmedia.com/",
     featured: true,
@@ -52,6 +58,11 @@ export const PROJECTS: Project[] = [
     description:
       "A florist storefront with product catalogue, gallery, online ordering and PayFast checkout.",
     image: "/images/projects/nonise-florist.webp",
+    gallery: [
+      "/images/projects/nonise-florist-shop.webp",
+      "/images/projects/nonise-florist-gallery.webp",
+      "/images/projects/nonise-florist-about.webp",
+    ],
     year: "2026",
     url: "https://noniseflorist.com/",
     featured: true,
@@ -77,6 +88,11 @@ export const PROJECTS: Project[] = [
     description:
       "A premium barbershop experience with online booking, services, shop and an admin dashboard.",
     image: "/images/projects/luxury-barbershop.webp",
+    gallery: [
+      "/images/projects/luxury-barbershop-services.webp",
+      "/images/projects/luxury-barbershop-team.webp",
+      "/images/projects/luxury-barbershop-booking.webp",
+    ],
     year: "2026",
     url: "https://luxury-barbershop.mygrafix.workers.dev/",
     featured: true,
@@ -102,6 +118,11 @@ export const PROJECTS: Project[] = [
     description:
       "A cinematic brand site for a South African winery, with wine showcase, story and enquiry flow.",
     image: "/images/projects/blackdoll-winery.webp",
+    gallery: [
+      "/images/projects/blackdoll-winery-story.webp",
+      "/images/projects/blackdoll-winery-wines.webp",
+      "/images/projects/blackdoll-winery-house.webp",
+    ],
     year: "2026",
     featured: true,
     summary:
@@ -126,6 +147,11 @@ export const PROJECTS: Project[] = [
     description:
       "An event infrastructure website with service showcase, gallery, theme switching and quote enquiries.",
     image: "/images/projects/one-umbrella-events.webp",
+    gallery: [
+      "/images/projects/one-umbrella-events-services.webp",
+      "/images/projects/one-umbrella-events-gallery.webp",
+      "/images/projects/one-umbrella-events-about.webp",
+    ],
     year: "2026",
     summary:
       "A polished event-services site that makes complex setups feel easy to book.",
@@ -149,6 +175,11 @@ export const PROJECTS: Project[] = [
     description:
       "An editorial portfolio and booking site for an Amapiano DJ, built around a bold visual identity.",
     image: "/images/projects/kueen.webp",
+    gallery: [
+      "/images/projects/kueen-bio.webp",
+      "/images/projects/kueen-gallery.webp",
+      "/images/projects/kueen-bookings.webp",
+    ],
     year: "2026",
     summary:
       "A high-energy artist site that makes the brand feel as loud as the set.",
