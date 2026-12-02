@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Design, Digital & Intelligence — Complete creative partner for ambitious businesses",
     start_url: "/",
     display: "standalone",
-    background_color: "#fafafa",
-    theme_color: "#0f0f0f",
+    background_color: "#f5f0e8",
+    theme_color: "#080808",
     icons: [
       {
         src: "/icon-192.png",

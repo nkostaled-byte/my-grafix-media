@@ -15,7 +15,7 @@ import { DURATION, EASE } from "@/lib/motion";
  *   digital       a frame assembling, then interface regions filling in
  *   intelligence  nodes connecting, then a signal travelling between them
  *
- * All three share the same hairline/teal vocabulary and the same easing,
+ * All three share the same hairline/orange vocabulary and the same easing,
  * so they read as one system. Everything is SVG stroke/opacity — no
  * layout work, no per-frame JS. Reduced motion renders each in its
  * finished state.

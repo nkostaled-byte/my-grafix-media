@@ -10,16 +10,40 @@ import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 
 const navItems = [
-  { label: "Work", href: "/work" },
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
+type ThemeChoice = "light" | "dark" | "system";
+
+const THEME_CYCLE: ThemeChoice[] = ["light", "dark", "system"];
+
+function resolveDark(choice: ThemeChoice) {
+  if (choice === "system") {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  return choice === "dark";
+}
+
+function applyTheme(choice: ThemeChoice, animate = true) {
+  const root = document.documentElement;
+  const dark = resolveDark(choice);
+  root.classList.toggle("dark", dark);
+  root.style.colorScheme = dark ? "dark" : "light";
+  if (!animate) return;
+  /* Brief global colour transition so the swap eases instead of snapping. */
+  root.classList.add("theme-transition");
+  window.setTimeout(() => root.classList.remove("theme-transition"), 320);
+}
+
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<ThemeChoice>("system");
+  const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
   const reduce = useReducedMotion();
 
@@ -34,22 +58,36 @@ export function Header() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem("mygrafix-theme");
-    const nextTheme: "light" | "dark" = stored === "dark" || stored === "light"
-      ? stored
-      : window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
-    if (nextTheme === "dark") {
-      window.setTimeout(() => setTheme(nextTheme), 0);
-    }
+    const choice: ThemeChoice =
+      stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+    applyTheme(choice, false);
+    const dark = resolveDark(choice);
+    /* Deferred so the toggle label syncs after mount without a state
+       update during the effect body (and without a theme flash). */
+    window.setTimeout(() => {
+      setTheme(choice);
+      setIsDark(dark);
+    }, 0);
   }, []);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    window.localStorage.setItem("mygrafix-theme", nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+  /* Follow the OS while the visitor has not made a manual choice. */
+  useEffect(() => {
+    if (theme !== "system") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => {
+      applyTheme("system");
+      setIsDark(mq.matches);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [theme]);
+
+  const cycleTheme = () => {
+    const next = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
+    setTheme(next);
+    setIsDark(resolveDark(next));
+    window.localStorage.setItem("mygrafix-theme", next);
+    applyTheme(next);
   };
 
   return (
@@ -134,10 +172,10 @@ export function Header() {
                 );
               })}
               <div className="mx-2 h-5 w-px bg-border" aria-hidden="true" />
-              <ThemeToggle theme={theme} onToggle={toggleTheme} />
+              <ThemeToggle choice={theme} isDark={isDark} onCycle={cycleTheme} />
               <div className="ml-2">
                 <Button href="/contact" size="default" className="!rounded-full">
-                  Start a Project
+                  Get a Quote
                 </Button>
               </div>
             </div>
@@ -221,7 +259,7 @@ export function Header() {
                   transition={{ delay: navItems.length * 0.05 }}
                   className="border-b border-border py-2"
                 >
-                  <ThemeToggle theme={theme} onToggle={toggleTheme} mobile />
+                  <ThemeToggle choice={theme} isDark={isDark} onCycle={cycleTheme} mobile />
                 </motion.div>
 
                 <motion.div
@@ -236,7 +274,7 @@ export function Header() {
                     className="w-full"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Start a Project
+                    Get a Quote
                   </Button>
                 </motion.div>
               </nav>
@@ -248,30 +286,42 @@ export function Header() {
   );
 }
 
+const THEME_META: Record<ThemeChoice, { icon: string; label: string }> = {
+  light: { icon: "☀", label: "Light" },
+  dark: { icon: "☾", label: "Dark" },
+  system: { icon: "◐", label: "System" },
+};
+
 function ThemeToggle({
-  theme,
-  onToggle,
+  choice,
+  isDark,
+  onCycle,
   mobile = false,
 }: {
-  theme: "light" | "dark";
-  onToggle: () => void;
+  choice: ThemeChoice;
+  isDark: boolean;
+  onCycle: () => void;
   mobile?: boolean;
 }) {
+  const meta = THEME_META[choice];
+  const next = THEME_META[THEME_CYCLE[(THEME_CYCLE.indexOf(choice) + 1) % THEME_CYCLE.length]];
+  const icon = choice === "system" ? (isDark ? "☾" : "☀") : meta.icon;
+
   return (
     <button
       type="button"
-      onClick={onToggle}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      aria-pressed={theme === "dark"}
+      onClick={onCycle}
+      aria-label={`Theme: ${meta.label}. Switch to ${next.label}.`}
+      title={`Theme: ${meta.label}`}
       className={cn(
         "mono-label inline-flex items-center gap-2 rounded-full text-muted hairline transition-colors duration-200 hover:text-foreground hover:hairline-strong",
         mobile ? "w-full justify-between px-3 py-2.5" : "px-2.5 py-1.5"
       )}
     >
       <span aria-hidden="true" className="text-[13px] leading-none">
-        {theme === "dark" ? "☼" : "☾"}
+        {icon}
       </span>
-      <span>{theme === "dark" ? "Light" : "Dark"}</span>
+      <span>{meta.label}</span>
     </button>
   );
 }

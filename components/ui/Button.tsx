@@ -51,7 +51,7 @@ export function Button({
 
   const variants = {
     primary:
-      "bg-foreground text-background hover:bg-foreground/88 active:bg-foreground/80",
+      "bg-brand-orange text-on-accent hover:bg-brand-orange/90 active:bg-brand-orange/80",
     secondary:
       "bg-surface text-foreground hairline hover:hairline-strong hover:bg-surface-raised",
     ghost: "text-foreground hover:bg-foreground/[0.06]",

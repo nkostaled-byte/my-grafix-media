@@ -320,10 +320,10 @@ function MayaReply({ content, onNavigate }: { content: string; onNavigate: () =>
 function MayaMark({ compact = false }: { compact?: boolean }) {
   return (
     <span aria-hidden="true" className={compact ? "grid h-4 w-4 grid-cols-2 overflow-hidden rounded-[4px]" : "grid h-8 w-8 grid-cols-2 overflow-hidden rounded-[6px]"}>
-      <span className="bg-[#35abd1]" />
-      <span className="bg-[#f18954]" />
-      <span className="bg-[#6e67d1]" />
-      <span className="bg-[#d84796]" />
+      <span className="bg-[#FF7A1A]" />
+      <span className="bg-[#F5B98D]" />
+      <span className="bg-[#C2410C]" />
+      <span className="bg-[#8A8073]" />
     </span>
   );
 }
