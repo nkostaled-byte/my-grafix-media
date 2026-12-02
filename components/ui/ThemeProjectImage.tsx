@@ -12,6 +12,8 @@ export function ThemeProjectImage({
   className?: string;
 }) {
   const darkSrc = src.replace("/images/projects/", "/images/projects/dark/");
+  /* Next's optimizer refuses SVG by default; serve concept artboards as-is. */
+  const isSvg = src.endsWith(".svg");
 
   return (
     <>
@@ -20,6 +22,7 @@ export function ThemeProjectImage({
         alt={alt}
         fill
         sizes={sizes}
+        unoptimized={isSvg}
         className={`${className} dark:hidden`}
       />
       <Image
@@ -28,6 +31,7 @@ export function ThemeProjectImage({
         aria-hidden="true"
         fill
         sizes={sizes}
+        unoptimized={isSvg}
         className={`${className} hidden dark:block`}
       />
     </>
