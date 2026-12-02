@@ -157,15 +157,22 @@ export function Hero() {
           </motion.p>
 
           {/* CTA — magnetic cursor tracking is built into Button */}
-          <motion.div variants={item} className="flex">
-            <Button href="/contact" size="large" className="group w-[min(260px,100%)] sm:w-auto">
-              Start a Project
+          <motion.div variants={item} className="flex flex-col gap-3 sm:flex-row">
+            <Button
+              href="/services"
+              size="large"
+              className="group w-full sm:w-auto"
+            >
+              Explore Our Services
               <span
                 aria-hidden="true"
                 className="ml-0.5 inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
               >
                 →
               </span>
+            </Button>
+            <Button href="/work" variant="secondary" size="large" className="w-full sm:w-auto">
+              View Our Work
             </Button>
           </motion.div>
         </motion.div>
