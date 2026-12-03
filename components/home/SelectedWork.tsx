@@ -151,10 +151,12 @@ function ConceptCard({
 
   return (
     <Reveal distance={22}>
-      <article
+      <Link
+        href={concept.href}
+        aria-label={`${concept.title} — ${concept.cta}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="group"
+        className="group block"
       >
         <div
           className={`grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12 ${
@@ -225,10 +227,7 @@ function ConceptCard({
             </RevealItem>
 
             <RevealItem>
-              <Link
-                href={concept.href}
-                className="mono-label inline-flex items-center gap-2 text-foreground transition-colors duration-200 hover:text-accent-brand"
-              >
+              <span className="mono-label inline-flex items-center gap-2 text-foreground transition-colors duration-200 group-hover:text-accent-brand">
                 <span>{concept.cta}</span>
                 <motion.svg
                   width="14"
@@ -247,11 +246,11 @@ function ConceptCard({
                     strokeLinejoin="round"
                   />
                 </motion.svg>
-              </Link>
+              </span>
             </RevealItem>
           </RevealGroup>
         </div>
-      </article>
+      </Link>
     </Reveal>
   );
 }
