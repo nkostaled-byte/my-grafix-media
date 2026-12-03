@@ -114,15 +114,19 @@ export function Header() {
               className="flex items-center gap-2.5 transition-opacity hover:opacity-70"
             >
               <Image
-                src="/logo.png"
+                src="/brand/logo-icon.svg"
                 alt="My Grafix Media"
                 width={32}
                 height={32}
                 className="h-8 w-8"
                 priority
+                unoptimized
               />
-              <span className="text-[15px] font-semibold tracking-[-0.02em]">
-                My Grafix Media
+              <span className="whitespace-nowrap text-[15px] font-bold tracking-[-0.02em] text-foreground md:text-[12px] lg:text-[15px]">
+                MY GRAFIX{" "}
+                <span className="text-brand-orange tracking-[0.14em] md:tracking-[0.1em] lg:tracking-[0.14em]">
+                  MEDIA
+                </span>
               </span>
             </Link>
 
@@ -136,7 +140,7 @@ export function Header() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "group relative rounded-full px-3 py-2 text-sm transition-colors duration-200",
+                      "group relative rounded-full px-2 py-2 text-sm transition-colors duration-200 lg:px-3",
                       isActive ? "text-foreground" : "text-muted hover:text-foreground"
                     )}
                   >

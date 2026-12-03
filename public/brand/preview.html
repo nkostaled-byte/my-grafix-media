@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Grafix Media — Brand assets</title>
+    <style>
+      :root {
+        --ink: #111111;
+        --ivory: #f5f0e8;
+        --orange: #ff7a1a;
+        --peach: #f5b98d;
+        --black: #080808;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px;
+        font-family: Geist, "Helvetica Neue", Arial, sans-serif;
+        background: var(--ivory);
+        color: var(--ink);
+      }
+      h1 { margin: 0 0 8px; font-size: 28px; }
+      p.lede { margin: 0 0 32px; color: #5c544a; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        padding: 28px;
+        border: 1px solid #e2d9cc;
+        border-radius: 12px;
+        background: #fbf8f3;
+      }
+      .card.dark {
+        background: var(--black);
+        border-color: #2a2723;
+        color: var(--ivory);
+      }
+      .card h2 {
+        margin: 0 0 20px;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #6f6558;
+      }
+      .card.dark h2 { color: #8c847a; }
+      .card img { display: block; max-width: 100%; height: auto; }
+      .icon { width: 96px; }
+      .swatches { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+      .sw { width: 56px; height: 56px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.08); }
+      .label { font-size: 11px; margin-top: 6px; color: #6f6558; }
+    </style>
+  </head>
+  <body>
+    <h1>My Grafix Media — brand assets</h1>
+    <p class="lede">
+      Four-square icon, horizontal lockup and stacked composition. SVGs are
+      transparent.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Horizontal — light</h2>
+        <img src="logo-horizontal-light.svg" alt="My Grafix Media horizontal logo, light version" />
+      </div>
+      <div class="card dark">
+        <h2>Horizontal — dark</h2>
+        <img src="logo-horizontal-dark.svg" alt="My Grafix Media horizontal logo, dark version" />
+      </div>
+      <div class="card">
+        <h2>Stacked — light</h2>
+        <img src="logo-stacked-light.svg" alt="My Grafix Media stacked logo, light version" />
+      </div>
+      <div class="card dark">
+        <h2>Stacked — dark</h2>
+        <img src="logo-stacked-dark.svg" alt="My Grafix Media stacked logo, dark version" />
+      </div>
+      <div class="card">
+        <h2>Compact icon</h2>
+        <img class="icon" src="logo-icon.svg" alt="My Grafix Media icon" />
+        <div style="display:flex;align-items:center;gap:16px;margin-top:20px">
+          <img src="logo-icon.svg" style="width:32px;height:32px" alt="My Grafix Media icon at 32px" />
+          <span style="font-size:12px;color:#6f6558">32px</span>
+        </div>
+      </div>
+      <div class="card dark">
+        <h2>Compact icon</h2>
+        <img class="icon" src="logo-icon.svg" alt="My Grafix Media icon" />
+        <div style="display:flex;align-items:center;gap:16px;margin-top:20px">
+          <img src="logo-icon.svg" style="width:32px;height:32px" alt="My Grafix Media icon at 32px" />
+          <span style="font-size:12px;color:#8c847a">32px</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="swatches">
+      <div><div class="sw" style="background:#080808"></div><div class="label">Rich black</div></div>
+      <div><div class="sw" style="background:#111111"></div><div class="label">Charcoal</div></div>
+      <div><div class="sw" style="background:#ff7a1a"></div><div class="label">Orange</div></div>
+      <div><div class="sw" style="background:#f5f0e8"></div><div class="label">Ivory</div></div>
+      <div><div class="sw" style="background:#f5b98d"></div><div class="label">Peach — secondary</div></div>
+    </div>
+  </body>
+</html>

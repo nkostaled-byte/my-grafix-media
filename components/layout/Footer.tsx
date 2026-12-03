@@ -30,14 +30,16 @@ export function Footer() {
           <div className="md:col-span-6">
             <Link href="/" className="mb-4 inline-flex items-center gap-2.5 transition-opacity hover:opacity-70">
               <Image
-                src="/logo.png"
+                src="/brand/logo-icon.svg"
                 alt="My Grafix Media"
                 width={36}
                 height={36}
                 className="h-9 w-9"
+                unoptimized
               />
-              <span className="text-lg font-semibold tracking-[-0.02em]">
-                My Grafix Media
+              <span className="whitespace-nowrap text-lg font-bold tracking-[-0.02em] text-foreground">
+                MY GRAFIX{" "}
+                <span className="text-brand-orange tracking-[0.14em]">MEDIA</span>
               </span>
             </Link>
             <p className="max-w-md text-sm text-subtle">

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" fill="none" role="img" aria-label="My Grafix Media">
+  <defs>
+<clipPath id="badge-clip">
+      <rect x="133" y="139" width="982" height="968" rx="200" />
+    </clipPath>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="139" x2="0" y2="1107">
+      <stop offset="0" stop-color="#26282A" />
+      <stop offset="1" stop-color="#16181B" />
+    </linearGradient>
+    <linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="0" y1="139" x2="0" y2="1107">
+      <stop offset="0" stop-color="#FE7009" />
+      <stop offset="1" stop-color="#EE5A02" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(118.33 -21.51) scale(0.162933)">
+    <g clip-path="url(#badge-clip)">
+<rect x="133" y="139" width="491" height="484" fill="url(#ink)" />
+    <rect x="624" y="139" width="491" height="484" fill="url(#flame)" />
+    <rect x="133" y="623" width="491" height="484" fill="#F8EDDD" />
+    <rect x="624" y="623" width="491" height="484" fill="url(#ink)" />
+
+    <!-- play -->
+    <path d="M310 301V483L463 392Z" fill="url(#flame)" stroke="url(#flame)" stroke-width="54" stroke-linejoin="round" />
+
+    <!-- pen nib -->
+    <path
+      fill="#F8EDDD"
+      d="M831 248Q831 240 839 240H848Q855 240 855 248V360.7A26.5 26.5 0 1 0 876 360.7V248Q876 240 884 240H892Q900 240 900 248V262C900 272 907 280 914 288L978 378C973 408 948 445 931 474Q931 477 925 477H806Q800 477 800 474C783 445 758 408 753 378L819 288C826 282 831 275 831 262Z"
+    />
+    <rect x="799" y="489" width="134" height="52" rx="10" fill="#F8EDDD" />
+
+    <!-- globe -->
+    <g fill="none" stroke="#26282B" stroke-width="26" stroke-linecap="round">
+      <circle cx="389" cy="846.5" r="160" />
+      <ellipse cx="389" cy="846.5" rx="88" ry="160" />
+      <path d="M389 699.5V993.5M229 846.5H549M267 780.5Q389 770.5 511 780.5M267 912.5Q389 922.5 511 912.5" />
+    </g>
+
+    <!-- code -->
+    <g fill="none" stroke="url(#flame)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M806 782L727 842L806 902" />
+      <path d="M912 740L845 948" />
+      <path d="M953 782L1032 842L953 902" />
+    </g>
+
+    <!-- hairline: keeps the cream quadrant legible on ivory. 1px at any size. -->
+    <rect x="133" y="139" width="982" height="968" rx="200" fill="none" stroke="#111" stroke-opacity=".26" stroke-width="1" vector-effect="non-scaling-stroke" />
+    </g>
+  </g>
+
+  <text
+    x="220"
+    y="240"
+    text-anchor="middle"
+    font-family="Geist, 'Helvetica Neue', Arial, sans-serif"
+    font-size="40"
+    font-weight="700"
+    letter-spacing="-1.2"
+    fill="#111111"
+  >MY GRAFIX <tspan fill="#FF7A1A" letter-spacing="7">MEDIA</tspan></text>
+</svg>
