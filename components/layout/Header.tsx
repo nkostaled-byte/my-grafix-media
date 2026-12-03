@@ -8,6 +8,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
+import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -43,7 +44,6 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeChoice>("system");
-  const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
   const reduce = useReducedMotion();
 
@@ -61,13 +61,9 @@ export function Header() {
     const choice: ThemeChoice =
       stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
     applyTheme(choice, false);
-    const dark = resolveDark(choice);
     /* Deferred so the toggle label syncs after mount without a state
        update during the effect body (and without a theme flash). */
-    window.setTimeout(() => {
-      setTheme(choice);
-      setIsDark(dark);
-    }, 0);
+    window.setTimeout(() => setTheme(choice), 0);
   }, []);
 
   /* Follow the OS while the visitor has not made a manual choice. */
@@ -76,7 +72,6 @@ export function Header() {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
       applyTheme("system");
-      setIsDark(mq.matches);
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -85,7 +80,6 @@ export function Header() {
   const cycleTheme = () => {
     const next = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
     setTheme(next);
-    setIsDark(resolveDark(next));
     window.localStorage.setItem("mygrafix-theme", next);
     applyTheme(next);
   };
@@ -172,7 +166,7 @@ export function Header() {
                 );
               })}
               <div className="mx-2 h-5 w-px bg-border" aria-hidden="true" />
-              <ThemeToggle choice={theme} isDark={isDark} onCycle={cycleTheme} />
+              <ThemeToggle choice={theme} onCycle={cycleTheme} />
               <div className="ml-2">
                 <Button href="/contact" size="default" className="!rounded-full">
                   Get a Quote
@@ -259,7 +253,7 @@ export function Header() {
                   transition={{ delay: navItems.length * 0.05 }}
                   className="border-b border-border py-2"
                 >
-                  <ThemeToggle choice={theme} isDark={isDark} onCycle={cycleTheme} mobile />
+                  <ThemeToggle choice={theme} onCycle={cycleTheme} mobile />
                 </motion.div>
 
                 <motion.div
@@ -286,26 +280,24 @@ export function Header() {
   );
 }
 
-const THEME_META: Record<ThemeChoice, { icon: string; label: string }> = {
-  light: { icon: "☀", label: "Light" },
-  dark: { icon: "☾", label: "Dark" },
-  system: { icon: "◐", label: "System" },
+const THEME_META: Record<ThemeChoice, { Icon: LucideIcon; label: string }> = {
+  light: { Icon: Sun, label: "Light" },
+  dark: { Icon: Moon, label: "Dark" },
+  system: { Icon: Monitor, label: "System" },
 };
 
 function ThemeToggle({
   choice,
-  isDark,
   onCycle,
   mobile = false,
 }: {
   choice: ThemeChoice;
-  isDark: boolean;
   onCycle: () => void;
   mobile?: boolean;
 }) {
   const meta = THEME_META[choice];
   const next = THEME_META[THEME_CYCLE[(THEME_CYCLE.indexOf(choice) + 1) % THEME_CYCLE.length]];
-  const icon = choice === "system" ? (isDark ? "☾" : "☀") : meta.icon;
+  const Icon = meta.Icon;
 
   return (
     <button
@@ -318,9 +310,7 @@ function ThemeToggle({
         mobile ? "w-full justify-between px-3 py-2.5" : "px-2.5 py-1.5"
       )}
     >
-      <span aria-hidden="true" className="text-[13px] leading-none">
-        {icon}
-      </span>
+      <Icon size={14} strokeWidth={1.5} aria-hidden="true" />
       <span>{meta.label}</span>
     </button>
   );
