@@ -54,6 +54,7 @@ type Layout = {
   iconSize: number;
   labelOffset: number;
   labelSize: number;
+  labelHalo: number;
 };
 
 const DESKTOP: Layout = {
@@ -79,6 +80,7 @@ const DESKTOP: Layout = {
   iconSize: 34,
   labelOffset: 64,
   labelSize: 13,
+  labelHalo: 4,
 };
 
 const MOBILE: Layout = {
@@ -102,8 +104,9 @@ const MOBILE: Layout = {
   ],
   radius: 26,
   iconSize: 22,
-  labelOffset: 46,
-  labelSize: 11,
+  labelOffset: 50,
+  labelSize: 13,
+  labelHalo: 4,
 };
 
 /**
@@ -226,7 +229,7 @@ function WorkflowGraph({
   reduce: boolean;
   className?: string;
 }) {
-  const { id, viewBox, nodes, edges, radius, iconSize, labelOffset, labelSize } =
+  const { id, viewBox, nodes, edges, radius, iconSize, labelOffset, labelSize, labelHalo } =
     layout;
 
   const active =
@@ -423,7 +426,7 @@ function WorkflowGraph({
               }
               paintOrder="stroke"
               stroke="rgb(var(--color-surface))"
-              strokeWidth={5}
+              strokeWidth={labelHalo}
               strokeLinejoin="round"
               style={{ transition: "fill 300ms ease" }}
             >
