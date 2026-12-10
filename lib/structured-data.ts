@@ -36,6 +36,31 @@ export function generateOrganizationSchema() {
   };
 }
 
+export function generateCaseStudySchema(project: {
+  id: string;
+  title: string;
+  summary: string;
+  category: string;
+  image: string;
+  deliverables: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.summary,
+    url: `https://mygrafixmedia.com/work/${project.id}`,
+    image: `https://mygrafixmedia.com${project.image}`,
+    about: project.category,
+    keywords: project.deliverables.join(", "),
+    creator: {
+      "@type": "Organization",
+      name: "My Grafix Media",
+      url: "https://mygrafixmedia.com",
+    },
+  };
+}
+
 export function generateWebsiteSchema() {
   return {
     "@context": "https://schema.org",

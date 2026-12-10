@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProjectImage } from "@/components/ui/ThemeProjectImage";
 import { PROJECTS, getProject } from "@/lib/projects";
+import { generateCaseStudySchema } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.id }));
@@ -34,8 +35,14 @@ export default async function CaseStudyPage({
   const project = getProject(slug);
   if (!project) notFound();
 
+  const caseStudySchema = generateCaseStudySchema(project);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }}
+      />
       <main className="pt-20">
         <section className="section-spacing container-padding">
           <div className="mx-auto max-w-[1600px]">
