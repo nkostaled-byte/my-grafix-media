@@ -26,6 +26,8 @@ export function generateOrganizationSchema() {
     knowsAbout: [
       "Web Design",
       "Web Development",
+      "Mobile App Development",
+      "Progressive Web Apps",
       "Brand Identity",
       "Graphic Design",
       "E-commerce",
@@ -130,6 +132,20 @@ export function generateServiceSchema() {
               itemOffered: {
                 "@type": "Service",
                 name: "E-commerce Development",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Mobile App Development",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Progressive Web Apps",
               },
             },
           ],

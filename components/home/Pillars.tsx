@@ -30,14 +30,14 @@ const pillars: {
     id: "digital",
     title: "Digital",
     description:
-      "A website that works. We build fast, reliable websites and platforms that your customers actually enjoy using.",
+      "A website that works. We build fast, reliable websites, platforms and installable mobile apps that your customers actually enjoy using.",
     services: [
       "Websites",
       "E-commerce",
       "Web Applications",
+      "Mobile Apps",
+      "Progressive Web Apps",
       "Digital Platforms",
-      "Client Portals",
-      "Website Management",
     ],
   },
   {

@@ -48,7 +48,7 @@ export function ServiceDetailsModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="service-dialog-title"
-            className="fixed inset-x-4 bottom-4 z-[71] mx-auto max-w-xl overflow-hidden rounded-[12px] bg-background card-elevated md:inset-x-auto md:right-8 md:top-1/2 md:bottom-auto md:w-[min(540px,calc(100vw-4rem))] md:-translate-y-1/2"
+            className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-[71] mx-auto max-w-xl overflow-hidden rounded-[12px] bg-background card-elevated md:inset-x-auto md:right-8 md:top-1/2 md:bottom-auto md:w-[min(540px,calc(100vw-4rem))] md:-translate-y-1/2"
             initial={{ opacity: 0, y: 12, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.985 }}

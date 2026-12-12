@@ -68,6 +68,16 @@ const serviceCategories = [
           "Custom web apps, dashboards, internal tools, and platforms built to solve your specific business challenges.",
       },
       {
+        name: "Mobile Apps",
+        description:
+          "Native-feeling mobile apps for iOS and Android—booking, ordering, loyalty and member experiences built around how your customers actually use their phones.",
+      },
+      {
+        name: "Progressive Web Apps",
+        description:
+          "Installable web apps that add to the home screen, open full screen and keep working offline—one build for every device, with no app store needed.",
+      },
+      {
         name: "Digital Platforms",
         description:
           "Content platforms, membership sites, client portals, and community spaces that bring your audience together.",

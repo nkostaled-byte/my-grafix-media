@@ -34,6 +34,14 @@ function applyTheme(choice: ThemeChoice, animate = true) {
   const dark = resolveDark(choice);
   root.classList.toggle("dark", dark);
   root.style.colorScheme = dark ? "dark" : "light";
+  /* Keep the status bar / browser chrome in step with the chosen theme,
+     not just the OS preference. */
+  const color = dark ? "#080808" : "#f5f0e8";
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((meta) => {
+      meta.content = color;
+    });
   if (!animate) return;
   /* Brief global colour transition so the swap eases instead of snapping. */
   root.classList.add("theme-transition");
@@ -93,7 +101,7 @@ export function Header() {
         className={cn(
           /* Pill bar retained — large radius is the correct treatment for
              primary navigation. Elevation whisper-level, never cast. */
-          "fixed left-1/2 top-4 z-50 w-[calc(100%-2rem)] max-w-[1060px] -translate-x-1/2 rounded-full border transition-all duration-300",
+          "fixed left-1/2 top-[calc(1rem+env(safe-area-inset-top))] z-50 w-[calc(100%-2rem)] max-w-[1060px] -translate-x-1/2 rounded-full border transition-all duration-300",
           isScrolled
             ? "border-border bg-background/80 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] backdrop-blur-xl"
             : "border-transparent bg-background/60 backdrop-blur-xl"
@@ -221,7 +229,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: EASE.out }}
-              className="fixed left-4 right-4 top-[4.75rem] z-40 mx-auto max-w-[1060px] overflow-hidden rounded-[24px] border border-border bg-background shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_48px_-24px_rgba(0,0,0,0.2)] md:hidden"
+              className="fixed left-4 right-4 top-[calc(4.75rem+env(safe-area-inset-top))] z-40 mx-auto max-w-[1060px] overflow-hidden rounded-[24px] border border-border bg-background shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_48px_-24px_rgba(0,0,0,0.2)] md:hidden"
             >
               <nav className="px-6 pb-6 pt-2">
                 {navItems.map((item, index) => {

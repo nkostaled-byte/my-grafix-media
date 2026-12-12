@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+<rect width="1600" height="1000" fill="#080808"/>
+
+<!-- Screen 1 — home hub -->
+<g transform="translate(134 120) scale(1.2)">
+  <rect width="250" height="540" rx="34" fill="#111111" stroke="#2A2723" stroke-width="3"/>
+  <rect x="10" y="10" width="230" height="520" rx="26" fill="#0F0F0F"/>
+  <rect x="95" y="17" width="60" height="7" rx="3.5" fill="#2A2723"/>
+  <text x="24" y="45" font-family="Arial,sans-serif" font-size="9" fill="#7A7267">9:41</text>
+  <g fill="#3A3530">
+    <rect x="184" y="38" width="10" height="6" rx="2"/>
+    <rect x="198" y="36" width="12" height="8" rx="2"/>
+    <rect x="214" y="34" width="8" height="10" rx="2"/>
+  </g>
+  <text x="24" y="76" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.4" fill="#8C847A">TUESDAY · 08:42</text>
+  <text x="24" y="99" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#F5F5F5">Morning, Thandi.</text>
+  <rect x="24" y="112" width="202" height="30" rx="15" fill="#1A1816"/>
+  <circle cx="41" cy="127" r="5" stroke="#8C847A" stroke-width="1.4"/>
+  <path d="M44.5 130.5 48 134" stroke="#8C847A" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="56" y="131" font-family="Arial,sans-serif" font-size="9" fill="#8C847A">Search orders, bookings…</text>
+
+  <rect x="24" y="158" width="202" height="92" rx="14" fill="#FF7A1A"/>
+  <text x="40" y="190" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#111111">Table for two</text>
+  <text x="40" y="207" font-family="Arial,sans-serif" font-size="9" fill="#3A2408">Tonight · 19:30</text>
+  <circle cx="202" cy="204" r="14" fill="#111111"/>
+  <path d="M196 204h12m-4-4 4 4-4 4" stroke="#FBF8F3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="24" y="280" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.4" fill="#8C847A">TODAY</text>
+  <rect x="24" y="292" width="202" height="48" rx="10" fill="#171717"/>
+  <rect x="34" y="302" width="28" height="28" rx="8" fill="#241D17"/>
+  <rect x="43" y="311" width="10" height="10" rx="2" fill="#FF7A1A"/>
+  <text x="72" y="314" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#F5F5F5">Detailing — Bay 2</text>
+  <text x="72" y="328" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">Confirmed · 10:00</text>
+  <path d="m208 312 4 4-4 4" stroke="#3A3530" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="24" y="348" width="202" height="48" rx="10" fill="#171717"/>
+  <rect x="34" y="358" width="28" height="28" rx="8" fill="#201A15"/>
+  <circle cx="48" cy="372" r="6" fill="#8A8073"/>
+  <text x="72" y="370" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#F5F5F5">Order #1042</text>
+  <text x="72" y="384" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">Out for delivery</text>
+  <path d="m208 368 4 4-4 4" stroke="#3A3530" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="24" y="404" width="202" height="48" rx="10" fill="#171717"/>
+  <rect x="34" y="414" width="28" height="28" rx="8" fill="#221F1B"/>
+  <path d="M45 423h12l-6 8z" fill="#FF7A1A"/>
+  <text x="72" y="426" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#F5F5F5">New enquiry</text>
+  <text x="72" y="440" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">2 minutes ago</text>
+  <path d="m208 424 4 4-4 4" stroke="#3A3530" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="24" y="470" width="202" height="44" rx="12" fill="#141414" stroke="#242220"/>
+  <rect x="46" y="484" width="16" height="16" rx="4" fill="#FF7A1A"/>
+  <circle cx="102" cy="492" r="7" fill="#3A3530"/>
+  <rect x="139" y="485" width="14" height="14" rx="3" fill="#3A3530"/>
+  <path d="M184 499l7-14 7 14z" fill="#3A3530"/>
+</g>
+
+<!-- Screen 2 — explore catalogue -->
+<g transform="translate(478 120) scale(1.2)">
+  <rect width="250" height="540" rx="34" fill="#111111" stroke="#2A2723" stroke-width="3"/>
+  <rect x="10" y="10" width="230" height="520" rx="26" fill="#0F0F0F"/>
+  <rect x="95" y="17" width="60" height="7" rx="3.5" fill="#2A2723"/>
+  <text x="24" y="45" font-family="Arial,sans-serif" font-size="9" fill="#7A7267">9:41</text>
+  <g fill="#3A3530">
+    <rect x="184" y="38" width="10" height="6" rx="2"/>
+    <rect x="198" y="36" width="12" height="8" rx="2"/>
+    <rect x="214" y="34" width="8" height="10" rx="2"/>
+  </g>
+  <text x="24" y="90" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#F5F5F5">Explore</text>
+  <text x="24" y="106" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">Food, wash, events — one place.</text>
+
+  <rect x="24" y="116" width="38" height="24" rx="12" fill="#F5F5F5"/>
+  <text x="43" y="131" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#111111">All</text>
+  <rect x="68" y="116" width="48" height="24" rx="12" fill="#1A1816"/>
+  <text x="92" y="131" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">Dining</text>
+  <rect x="122" y="116" width="44" height="24" rx="12" fill="#1A1816"/>
+  <text x="144" y="131" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">Wash</text>
+  <rect x="172" y="116" width="54" height="24" rx="12" fill="#1A1816"/>
+  <text x="199" y="131" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">Events</text>
+
+  <rect x="24" y="154" width="96" height="96" rx="10" fill="#201A15"/>
+  <path d="M58 236v-30a14 14 0 0 1 28 0v30z" fill="#FF7A1A"/>
+  <text x="24" y="270" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#F5F5F5">The Grill</text>
+  <text x="24" y="281" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">Dining · R220 avg</text>
+
+  <rect x="130" y="154" width="96" height="96" rx="10" fill="#241D17"/>
+  <circle cx="178" cy="202" r="32" fill="#F5B98D"/>
+  <circle cx="178" cy="202" r="16" fill="#241D17"/>
+  <text x="130" y="270" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#F5F5F5">The Lounge</text>
+  <text x="130" y="281" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">Cocktails · R150</text>
+
+  <rect x="24" y="292" width="96" height="96" rx="10" fill="#1A1816"/>
+  <rect x="44" y="318" width="56" height="42" rx="12" fill="#C2410C"/>
+  <circle cx="56" cy="338" r="4.5" fill="#F5F0E8"/>
+  <circle cx="72" cy="338" r="4.5" fill="#F5F0E8"/>
+  <circle cx="88" cy="338" r="4.5" fill="#F5F0E8"/>
+  <text x="24" y="408" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#F5F5F5">Signature Wash</text>
+  <text x="24" y="419" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">Detailing · R280</text>
+
+  <rect x="130" y="292" width="96" height="96" rx="10" fill="#221F1B"/>
+  <circle cx="178" cy="340" r="24" fill="#8A8073"/>
+  <rect x="170" y="332" width="16" height="16" rx="3" fill="#F5F0E8"/>
+  <text x="130" y="408" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#F5F5F5">Events</text>
+  <text x="130" y="419" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">This weekend</text>
+
+  <rect x="24" y="470" width="202" height="44" rx="12" fill="#141414" stroke="#242220"/>
+  <rect x="46" y="484" width="16" height="16" rx="4" fill="#3A3530"/>
+  <circle cx="102" cy="492" r="7" fill="#FF7A1A"/>
+  <rect x="139" y="485" width="14" height="14" rx="3" fill="#3A3530"/>
+  <path d="M184 499l7-14 7 14z" fill="#3A3530"/>
+</g>
+
+<!-- Screen 3 — offline library -->
+<g transform="translate(822 120) scale(1.2)">
+  <rect width="250" height="540" rx="34" fill="#111111" stroke="#2A2723" stroke-width="3"/>
+  <rect x="10" y="10" width="230" height="520" rx="26" fill="#0F0F0F"/>
+  <rect x="95" y="17" width="60" height="7" rx="3.5" fill="#2A2723"/>
+  <text x="24" y="45" font-family="Arial,sans-serif" font-size="9" fill="#7A7267">9:41</text>
+  <g fill="#3A3530">
+    <rect x="184" y="38" width="10" height="6" rx="2"/>
+    <rect x="198" y="36" width="12" height="8" rx="2"/>
+    <rect x="214" y="34" width="8" height="10" rx="2"/>
+  </g>
+  <text x="24" y="90" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#F5F5F5">Offline ready</text>
+  <text x="24" y="106" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">Saved on this device</text>
+
+  <rect x="24" y="118" width="202" height="32" rx="10" fill="#1A1816"/>
+  <circle cx="40" cy="134" r="4.5" fill="#FF7A1A"/>
+  <text x="52" y="137" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">No connection — showing saved content</text>
+
+  <rect x="24" y="162" width="202" height="48" rx="10" fill="#141414" stroke="#242220"/>
+  <rect x="34" y="170" width="32" height="32" rx="8" fill="#201A15"/>
+  <path d="M44 193v-10a6 6 0 0 1 12 0v10z" fill="#FF7A1A"/>
+  <text x="76" y="184" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#F5F5F5">Menu &amp; specials</text>
+  <text x="76" y="198" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">Saved · 2.4 MB</text>
+  <circle cx="212" cy="186" r="9" fill="#FF7A1A"/>
+  <path d="m207.5 186 3 3 6-6" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="24" y="220" width="202" height="48" rx="10" fill="#141414" stroke="#242220"/>
+  <rect x="34" y="228" width="32" height="32" rx="8" fill="#201A15"/>
+  <circle cx="50" cy="244" r="7" fill="#8A8073"/>
+  <text x="76" y="242" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#F5F5F5">Detailing packages</text>
+  <text x="76" y="256" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">Saved · 5.1 MB</text>
+  <circle cx="212" cy="244" r="9" fill="#FF7A1A"/>
+  <path d="m207.5 244 3 3 6-6" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="24" y="278" width="202" height="48" rx="10" fill="#141414" stroke="#242220"/>
+  <rect x="34" y="286" width="32" height="32" rx="8" fill="#221F1B"/>
+  <rect x="43" y="295" width="14" height="14" rx="3" fill="#FF7A1A"/>
+  <text x="76" y="300" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#F5F5F5">Event line-up</text>
+  <text x="76" y="314" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">Saved · 1.2 MB</text>
+  <circle cx="212" cy="302" r="9" fill="#FF7A1A"/>
+  <path d="m207.5 302 3 3 6-6" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="24" y="340" width="202" height="120" rx="14" fill="#171717" stroke="#2A2723"/>
+  <text x="40" y="366" font-family="Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#8C847A">DOWNLOAD FOR LATER</text>
+  <text x="40" y="390" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#F5F5F5">Works without signal.</text>
+  <text x="40" y="407" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">Maps, menus and bookings stay</text>
+  <text x="40" y="418" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">on your device.</text>
+  <rect x="40" y="430" width="170" height="6" rx="3" fill="#3A3530"/>
+  <rect x="40" y="430" width="116" height="6" rx="3" fill="#FF7A1A"/>
+  <text x="40" y="450" font-family="Arial,sans-serif" font-size="7.5" fill="#B0A89C">12 of 18 pages saved</text>
+  <text x="210" y="450" text-anchor="end" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" fill="#FF7A1A">68%</text>
+
+  <rect x="24" y="476" width="202" height="44" rx="12" fill="#141414" stroke="#242220"/>
+  <rect x="46" y="490" width="16" height="16" rx="4" fill="#3A3530"/>
+  <circle cx="102" cy="498" r="7" fill="#3A3530"/>
+  <rect x="139" y="491" width="14" height="14" rx="3" fill="#FF7A1A"/>
+  <path d="M184 505l7-14 7 14z" fill="#3A3530"/>
+</g>
+
+<!-- Screen 4 — install prompt and home screen -->
+<g transform="translate(1166 120) scale(1.2)">
+  <rect width="250" height="540" rx="34" fill="#111111" stroke="#2A2723" stroke-width="3"/>
+  <rect x="10" y="10" width="230" height="520" rx="26" fill="#0F0F0F"/>
+  <rect x="95" y="17" width="60" height="7" rx="3.5" fill="#2A2723"/>
+  <text x="24" y="45" font-family="Arial,sans-serif" font-size="9" fill="#7A7267">9:41</text>
+  <g fill="#3A3530">
+    <rect x="184" y="38" width="10" height="6" rx="2"/>
+    <rect x="198" y="36" width="12" height="8" rx="2"/>
+    <rect x="214" y="34" width="8" height="10" rx="2"/>
+  </g>
+  <text x="24" y="90" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#F5F5F5">Install the app</text>
+  <text x="24" y="106" font-family="Arial,sans-serif" font-size="8.5" fill="#B0A89C">Full screen. Works offline.</text>
+
+  <rect x="24" y="120" width="54" height="54" rx="14" fill="#F5F5F5"/>
+  <rect x="35" y="131" width="13" height="13" rx="2" fill="#FF7A1A"/>
+  <rect x="52" y="131" width="13" height="13" rx="2" fill="#111111"/>
+  <rect x="35" y="148" width="13" height="13" rx="2" fill="#111111"/>
+  <rect x="52" y="148" width="13" height="13" rx="2" fill="#FF7A1A"/>
+  <text x="90" y="144" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#F5F5F5">My Grafix</text>
+  <text x="90" y="158" font-family="Arial,sans-serif" font-size="8" fill="#B0A89C">Add to your home screen</text>
+  <rect x="186" y="126" width="40" height="18" rx="9" fill="#1A1816"/>
+  <text x="206" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" letter-spacing="0.8" fill="#8C847A">PWA</text>
+
+  <rect x="24" y="194" width="202" height="160" rx="16" fill="#171717" stroke="#2A2723"/>
+  <text x="40" y="222" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#F5F5F5">Add to home screen</text>
+  <circle cx="46" cy="244" r="8" fill="#2A2723"/>
+  <text x="46" y="247" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#FF7A1A">1</text>
+  <text x="62" y="247" font-family="Arial,sans-serif" font-size="8.5" fill="#D9D0C4">Tap the share icon</text>
+  <circle cx="46" cy="270" r="8" fill="#2A2723"/>
+  <text x="46" y="273" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#FF7A1A">2</text>
+  <text x="62" y="273" font-family="Arial,sans-serif" font-size="8.5" fill="#D9D0C4">Choose Add to Home Screen</text>
+  <circle cx="46" cy="296" r="8" fill="#2A2723"/>
+  <text x="46" y="299" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#FF7A1A">3</text>
+  <text x="62" y="299" font-family="Arial,sans-serif" font-size="8.5" fill="#D9D0C4">Open it like an app</text>
+  <rect x="40" y="318" width="170" height="28" rx="14" fill="#FF7A1A"/>
+  <text x="125" y="336" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#111111">Install app</text>
+
+  <text x="24" y="382" font-family="Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#8C847A">ON YOUR HOME SCREEN</text>
+  <rect x="24" y="394" width="42" height="42" rx="11" fill="#FF7A1A"/>
+  <rect x="38" y="408" width="14" height="14" rx="4" fill="#F5F0E8"/>
+  <rect x="78" y="394" width="42" height="42" rx="11" fill="#F5F5F5"/>
+  <rect x="90" y="406" width="6" height="6" fill="#FF7A1A"/>
+  <rect x="98" y="406" width="6" height="6" fill="#111111"/>
+  <rect x="90" y="414" width="6" height="6" fill="#111111"/>
+  <rect x="98" y="414" width="6" height="6" fill="#FF7A1A"/>
+  <rect x="132" y="394" width="42" height="42" rx="11" fill="#1A1816"/>
+  <rect x="145" y="407" width="16" height="3" rx="1.5" fill="#8C847A"/>
+  <rect x="145" y="413" width="16" height="3" rx="1.5" fill="#8C847A"/>
+  <rect x="145" y="419" width="16" height="3" rx="1.5" fill="#8C847A"/>
+  <rect x="186" y="394" width="42" height="42" rx="11" fill="#C2410C"/>
+  <circle cx="207" cy="415" r="7" fill="#F5F0E8"/>
+
+  <text x="45" y="452" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#B0A89C">Menu</text>
+  <text x="99" y="452" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#B0A89C">Book</text>
+  <text x="153" y="452" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#B0A89C">Saved</text>
+  <text x="207" y="452" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#B0A89C">Events</text>
+
+  <text x="24" y="492" font-family="Arial,sans-serif" font-size="8.5" fill="#8C847A">No store download needed.</text>
+</g>
+
+<text x="134" y="950" font-family="Arial,sans-serif" font-size="20" letter-spacing="4" fill="#B0A89C">MOBILE APP &amp; PWA / CONCEPT</text>
+</svg>

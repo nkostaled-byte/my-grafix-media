@@ -106,6 +106,26 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-feature-settings: "liga" 1, "calt" 1;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+/* Controls respond on press, not on release, and never fake a double-tap
+   zoom wait or leave a stuck hover state on touch. */
+button,
+a,
+[role="button"],
+.tappable {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+nav a {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 body {
@@ -114,6 +134,11 @@ body {
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
   overflow-x: hidden;
+  overscroll-behavior: none;
+  /* Installed PWAs draw under the status bar and home indicator; keep page
+     content clear of both. Zero in a normal browser tab. */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
   transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
 }
 
@@ -226,13 +251,16 @@ h1, h2, h3, h4, h5, h6 {
   transition: box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
 }
 
-.card-hover:hover {
-  box-shadow:
-    0 0 0 1px rgb(var(--color-foreground) / 0.14),
-    0 2px 4px rgb(0 0 0 / 0.04),
-    0 16px 32px -12px rgb(0 0 0 / 0.10),
-    rgb(var(--color-surface-raised)) 0 0 0 1px inset;
-  transform: translateY(-2px);
+/* Touch has no hover; gate the lift so a tap never leaves the card raised. */
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    box-shadow:
+      0 0 0 1px rgb(var(--color-foreground) / 0.14),
+      0 2px 4px rgb(0 0 0 / 0.04),
+      0 16px 32px -12px rgb(0 0 0 / 0.10),
+      rgb(var(--color-surface-raised)) 0 0 0 1px inset;
+    transform: translateY(-2px);
+  }
 }
 
 /* Theme-adaptive grid texture.

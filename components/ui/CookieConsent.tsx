@@ -28,7 +28,7 @@ export function CookieConsent() {
       role="dialog"
       aria-label="Cookie and privacy notice"
       aria-live="polite"
-      className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-xl rounded-[8px] card-elevated bg-background/95 p-5 backdrop-blur-xl md:inset-x-auto md:bottom-6 md:right-6"
+      className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-xl rounded-[8px] card-elevated bg-background/95 p-5 backdrop-blur-xl md:inset-x-auto md:bottom-6 md:right-6"
     >
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
         <div>

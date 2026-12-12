@@ -40,7 +40,7 @@ const serviceCategories = [
     id: "digital",
     title: "Digital",
     description:
-      "Websites and platforms that load fast and work reliably.",
+      "Websites, web apps, mobile apps and PWAs that load fast and keep working — even offline.",
     services: [
       {
         name: "Websites",
@@ -53,6 +53,14 @@ const serviceCategories = [
       {
         name: "Web Applications",
         description: "Custom apps, dashboards, internal tools",
+      },
+      {
+        name: "Mobile Apps",
+        description: "iOS and Android apps built around your customers",
+      },
+      {
+        name: "Progressive Web Apps",
+        description: "Installable apps that work offline, no store needed",
       },
       {
         name: "Digital Platforms",

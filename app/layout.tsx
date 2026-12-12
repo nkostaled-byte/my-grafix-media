@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist } from "next/font/google";
 import "./globals.css";
@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   keywords: [
     "design agency",
     "web development",
+    "mobile app development",
+    "progressive web apps",
+    "offline apps",
     "branding",
     "AI automation",
     "digital agency",
@@ -70,9 +73,26 @@ export const metadata: Metadata = {
     },
   },
   alternates: { canonical: "/" },
+  appleWebApp: {
+    capable: true,
+    title: "My Grafix",
+    statusBarStyle: "default",
+  },
 };
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("mygrafix-theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("mygrafix-theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light";var c=d?"#080808":"#f5f0e8";var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++)m[i].setAttribute("content",c);}catch(e){}})();`;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f0e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#080808" },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -101,7 +121,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`}
         </Script>
       </head>
-      <body className="min-h-screen flex flex-col">
+      <body className="min-h-svh flex flex-col">
         <MotionProvider>
           <Header />
           {children}
