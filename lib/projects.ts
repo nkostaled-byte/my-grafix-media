@@ -6,6 +6,8 @@ export interface Project {
   description: string;
   image: string;
   gallery: string[];
+  /** Optional portrait screenshots of the installable app build. */
+  mobile?: string[];
   year: string;
   url?: string;
   featured?: boolean;
@@ -51,33 +53,39 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: "nonise-florist",
-    title: "Nonise Florist",
-    client: "Nonise Florist, Pietermaritzburg",
-    category: "Digital · E-commerce",
+    id: "mgiftana",
+    title: "Mgiftana Carwash & Lounge",
+    client: "Mgiftana, Clayville",
+    category: "Digital · PWA",
     description:
-      "A florist storefront with product catalogue, gallery, online ordering and PayFast checkout.",
-    image: "/images/projects/nonise-florist.webp",
+      "A cinematic restaurant, lounge and detailing destination — a full website on desktop that installs as an app on mobile.",
+    image: "/images/projects/mgiftana.webp",
     gallery: [
-      "/images/projects/nonise-florist-shop.webp",
-      "/images/projects/nonise-florist-gallery.webp",
-      "/images/projects/nonise-florist-about.webp",
+      "/images/projects/mgiftana-dining.webp",
+      "/images/projects/mgiftana-detailing.webp",
+      "/images/projects/mgiftana-events.webp",
+    ],
+    mobile: [
+      "/images/projects/mgiftana-app-home.webp",
+      "/images/projects/mgiftana-app-menu.webp",
+      "/images/projects/mgiftana-app-wash.webp",
+      "/images/projects/mgiftana-app-book.webp",
     ],
     year: "2026",
-    url: "https://noniseflorist.com/",
+    url: "https://mgiftana.mygrafixmedia.com/",
     featured: true,
     summary:
-      "A warm, editorial storefront that lets customers browse arrangements and order online.",
+      "One installable site that carries three businesses — fine dining, detailing and nightlife — without splitting the brand.",
     challenge:
-      "The florist needed a website that felt as personal as the shop while making it easy to browse products, see real work and complete an order.",
+      "Mgiftana runs a restaurant, a luxury car wash and an events programme from one address. They needed a single presence that could sell all three, feel like a night out, and live on a phone the way their customers actually use it.",
     approach:
-      "We built a product-led storefront around photography, clear categories and a simple checkout, with content the team can manage.",
+      "We built the identity and the build together: a dark, cinematic single page with full-screen video, section-based navigation, menus, detailing packages and event listings — delivered as a progressive web app so it installs to the home screen and opens full screen on mobile.",
     deliverables: [
-      "Storefront design",
-      "Product catalogue",
-      "Online checkout",
-      "Gallery and content",
-      "Mobile experience",
+      "Visual direction",
+      "Cinematic single-page site",
+      "Menu and detailing packages",
+      "Event listings and enquiries",
+      "Installable PWA for mobile",
     ],
   },
   {
@@ -193,6 +201,36 @@ export const PROJECTS: Project[] = [
       "Gallery and mixes",
       "Booking enquiries",
       "Responsive experience",
+    ],
+  },
+  {
+    id: "nonise-florist",
+    title: "Nonise Florist",
+    client: "Nonise Florist, Pietermaritzburg",
+    category: "Digital · E-commerce",
+    description:
+      "A florist storefront with product catalogue, gallery, online ordering and PayFast checkout.",
+    image: "/images/projects/nonise-florist.webp",
+    gallery: [
+      "/images/projects/nonise-florist-shop.webp",
+      "/images/projects/nonise-florist-gallery.webp",
+      "/images/projects/nonise-florist-about.webp",
+    ],
+    year: "2026",
+    url: "https://noniseflorist.com/",
+    featured: true,
+    summary:
+      "A warm, editorial storefront that lets customers browse arrangements and order online.",
+    challenge:
+      "The florist needed a website that felt as personal as the shop while making it easy to browse products, see real work and complete an order.",
+    approach:
+      "We built a product-led storefront around photography, clear categories and a simple checkout, with content the team can manage.",
+    deliverables: [
+      "Storefront design",
+      "Product catalogue",
+      "Online checkout",
+      "Gallery and content",
+      "Mobile experience",
     ],
   },
 ];

@@ -127,6 +127,32 @@ export default async function CaseStudyPage({
           </div>
         </section>
 
+        {project.mobile && project.mobile.length > 0 && (
+          <section className="section-spacing container-padding">
+            <div className="mx-auto max-w-[1600px]">
+              <div className="mb-8 flex items-end justify-between gap-6 border-b border-border pb-6">
+                <p className="kicker text-muted">On mobile</p>
+                <span className="mono-label text-subtle">Installable app</span>
+              </div>
+              <div className="mx-auto grid max-w-[1160px] grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+                {project.mobile.map((src, index) => (
+                  <div
+                    key={src}
+                    className="relative aspect-[390/844] overflow-hidden rounded-[24px] border border-border bg-background"
+                  >
+                    <ThemeProjectImage
+                      src={src}
+                      alt={`${project.title} app screen ${index + 1}`}
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="section-spacing container-padding">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
             <div className="lg:col-span-5">
