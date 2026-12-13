@@ -25,10 +25,6 @@ type Concept = {
   cta: string;
   image?: string;
   artwork?: boolean;
-  /** Portrait app screens. Rendered as a phone row, theme-aware. */
-  mobile?: string[];
-  /** Defaults to "Concept"; live client work says so. */
-  tag?: string;
 };
 
 const concepts: Concept[] = [
@@ -73,22 +69,6 @@ const concepts: Concept[] = [
     cta: "Explore Digital Services",
   },
   {
-    id: "mgiftana-pwa",
-    title: "Mgiftana PWA",
-    category: "Digital · PWA",
-    description:
-      "Mgiftana's live installable app — dining, detailing and events in one home-screen experience carrying the brand from website to phone.",
-    mobile: [
-      "/images/projects/mgiftana-app-home.webp",
-      "/images/projects/mgiftana-app-menu.webp",
-      "/images/projects/mgiftana-app-wash.webp",
-      "/images/projects/mgiftana-app-book.webp",
-    ],
-    href: "/work/mgiftana",
-    cta: "View Case Study",
-    tag: "Live PWA",
-  },
-  {
     id: "crm-platform",
     title: "CRM Dashboard Platform",
     category: "Digital · Intelligence",
@@ -118,13 +98,13 @@ export function SelectedWork() {
           distance={16}
         >
           <div>
-            <Kicker className="mb-4">Concept &amp; Live Work</Kicker>
+            <Kicker className="mb-4">Concept Work</Kicker>
             <h2 className="display-lg mb-4 text-3xl md:text-4xl lg:text-5xl">
               Design directions we build from.
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-muted md:text-base">
-              Representative concepts plus a live installable app. More client
-              projects are on the work page.
+              Representative design directions. More client projects are on the
+              work page.
             </p>
           </div>
           <Link
@@ -206,23 +186,7 @@ function ConceptCard({
                   animate={{ scale: isHovered ? 1.03 : 1 }}
                   transition={{ duration: 0.45, ease: EASE.out }}
                 >
-                  {concept.mobile ? (
-                    <div className="absolute inset-0 grid grid-cols-4 place-items-center gap-2 p-4 sm:gap-3 sm:p-6">
-                      {concept.mobile.map((src) => (
-                        <div
-                          key={src}
-                          className="relative aspect-[390/844] w-full overflow-hidden rounded-[12px] bg-surface hairline"
-                        >
-                          <ThemeProjectImage
-                            src={src}
-                            alt={`${concept.title} app screen`}
-                            sizes="(max-width: 768px) 20vw, 200px"
-                            className="object-cover"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  ) : concept.artwork ? (
+                  {concept.artwork ? (
                     <AutomationSystemArtwork className="h-full w-full" />
                   ) : concept.image ? (
                     <ThemeProjectImage
@@ -235,10 +199,9 @@ function ConceptCard({
                 </motion.div>
               </PointerShift>
 
-              {/* Tag — keeps concepts from reading as client work, and live
-                  client work from reading as a concept. */}
+              {/* Tag — keeps concepts from reading as client work. */}
               <span className="mono-label absolute left-4 top-4 rounded-full bg-background/85 px-3 py-1 text-subtle backdrop-blur">
-                {concept.tag ?? "Concept"}
+                Concept
               </span>
 
               {/* Curtain that wipes the frame open once, on entry */}
