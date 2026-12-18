@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "mobile-native": {
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "computedHash": "844f98aeb3c7a0163673eef0a9287c0493d370f1429a7a21ceb2ab7b5b8c886e",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

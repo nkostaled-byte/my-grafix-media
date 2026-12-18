@@ -45,8 +45,8 @@ const concepts: Concept[] = [
     description:
       "A complete brand system and website — logo, typography, colour and layout working as one identity.",
     image: "/images/projects/brand-identity-website.svg",
-    href: "/work",
-    cta: "See Real Work",
+    href: "/brand-identity",
+    cta: "Explore Brand Identity",
   },
   {
     id: "ecommerce-platform",
@@ -55,8 +55,8 @@ const concepts: Concept[] = [
     description:
       "A focused storefront built for speed and sales: clear product presentation, fast checkout, inventory that keeps up.",
     image: "/images/projects/ecommerce-platform.svg",
-    href: "/work",
-    cta: "See Real Work",
+    href: "/e-commerce",
+    cta: "Explore E-commerce",
   },
   {
     id: "mobile-app-pwa",
@@ -65,8 +65,8 @@ const concepts: Concept[] = [
     description:
       "An installable app experience — home, catalogue, booking and offline content — one build that opens full screen on any device, even without a signal.",
     image: "/images/projects/mobile-app-pwa.svg",
-    href: "/services#digital",
-    cta: "Explore Digital Services",
+    href: "/pwa",
+    cta: "Explore PWAs",
   },
   {
     id: "crm-platform",
@@ -75,8 +75,8 @@ const concepts: Concept[] = [
     description:
       "A custom CRM with data visualisation, customer insight and automated lead handling in one workspace.",
     image: "/images/projects/crm-dashboard.svg",
-    href: "/work",
-    cta: "See Real Work",
+    href: "/dashboards",
+    cta: "Explore Dashboards",
   },
 ];
 

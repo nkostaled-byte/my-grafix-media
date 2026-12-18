@@ -3,11 +3,24 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/Button";
 import { ServiceDetailsModal } from "@/components/ui/ServiceDetailsModal";
 
-const serviceCategories = [
+type Service = {
+  name: string;
+  description: string;
+  /** Dedicated page, when this service has one. */
+  href?: string;
+};
+
+const serviceCategories: {
+  id: string;
+  title: string;
+  description: string;
+  services: Service[];
+}[] = [
   {
     id: "design",
     title: "Design",
@@ -18,6 +31,7 @@ const serviceCategories = [
         name: "Brand Identity",
         description:
           "Complete brand systems including logo design, color palettes, typography, brand guidelines, and visual language that tells your story.",
+        href: "/brand-identity",
       },
       {
         name: "Graphic Design",
@@ -61,11 +75,13 @@ const serviceCategories = [
         name: "E-commerce",
         description:
           "Online stores with seamless shopping experiences, secure checkout, inventory management, and the tools you need to sell online.",
+        href: "/e-commerce",
       },
       {
         name: "Web Applications",
         description:
           "Custom web apps, dashboards, internal tools, and platforms built to solve your specific business challenges.",
+        href: "/dashboards",
       },
       {
         name: "Mobile Apps",
@@ -76,6 +92,7 @@ const serviceCategories = [
         name: "Progressive Web Apps",
         description:
           "Installable web apps that add to the home screen, open full screen and keep working offline—one build for every device, with no app store needed.",
+        href: "/pwa",
       },
       {
         name: "Digital Platforms",
@@ -114,6 +131,7 @@ const serviceCategories = [
         name: "Business Automation",
         description:
           "Workflow automation, process optimization, and system integration that eliminates manual work and reduces errors.",
+        href: "/business-automation",
       },
       {
         name: "Intelligent Workflows",
@@ -358,28 +376,55 @@ function ServiceCategory({
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          {category.services.map((service, serviceIndex) => (
-            <motion.button
-              type="button"
-              key={service.name}
-              onClick={() => setSelectedService(service)}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{
-                duration: 0.6,
-                ease: [0.33, 1, 0.68, 1],
-                delay: serviceIndex * 0.1,
-              }}
-              className="group w-full rounded-[8px] bg-background p-8 text-left hairline transition-colors duration-300 hover:hairline-strong"
-            >
-              <h3 className="display-lg mb-4 text-xl transition-colors duration-200 group-hover:text-accent-brand md:text-2xl">
-                {service.name}
-              </h3>
-              <p className="text-[15px] leading-relaxed text-muted">
-                {service.description}
-              </p>
-            </motion.button>
-          ))}
+          {category.services.map((service, serviceIndex) => {
+            const cardClass =
+              "group block w-full rounded-[8px] bg-background p-8 text-left hairline transition-colors duration-300 hover:hairline-strong";
+            const content = (
+              <>
+                <h3 className="display-lg mb-4 text-xl transition-colors duration-200 group-hover:text-accent-brand md:text-2xl">
+                  {service.name}
+                  {service.href && (
+                    <span
+                      aria-hidden="true"
+                      className="ml-2 inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  )}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-muted">
+                  {service.description}
+                </p>
+              </>
+            );
+
+            return (
+              <motion.div
+                key={service.name}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{
+                  duration: 0.6,
+                  ease: [0.33, 1, 0.68, 1],
+                  delay: serviceIndex * 0.1,
+                }}
+              >
+                {service.href ? (
+                  <Link href={service.href} className={cardClass}>
+                    {content}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedService(service)}
+                    className={cardClass}
+                  >
+                    {content}
+                  </button>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
         <ServiceDetailsModal
           service={selectedService}

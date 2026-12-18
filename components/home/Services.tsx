@@ -2,8 +2,21 @@
 
 import { Kicker } from "@/components/ui/Kicker";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import Link from "next/link";
 
-const serviceCategories = [
+type Service = {
+  name: string;
+  description: string;
+  /** Dedicated page, when this service has one. */
+  href?: string;
+};
+
+const serviceCategories: {
+  id: string;
+  title: string;
+  description: string;
+  services: Service[];
+}[] = [
   {
     id: "design",
     title: "Design",
@@ -13,6 +26,7 @@ const serviceCategories = [
       {
         name: "Brand Identity",
         description: "Logo, colors, fonts, brand guidelines",
+        href: "/brand-identity",
       },
       {
         name: "Graphic Design",
@@ -49,10 +63,12 @@ const serviceCategories = [
       {
         name: "E-commerce",
         description: "Online stores with working checkout",
+        href: "/e-commerce",
       },
       {
         name: "Web Applications",
         description: "Custom apps, dashboards, internal tools",
+        href: "/dashboards",
       },
       {
         name: "Mobile Apps",
@@ -61,6 +77,7 @@ const serviceCategories = [
       {
         name: "Progressive Web Apps",
         description: "Installable apps that work offline, no store needed",
+        href: "/pwa",
       },
       {
         name: "Digital Platforms",
@@ -93,6 +110,7 @@ const serviceCategories = [
       {
         name: "Business Automation",
         description: "Workflow automation, process optimization",
+        href: "/business-automation",
       },
       {
         name: "Intelligent Workflows",
@@ -175,7 +193,8 @@ function ServiceCategory({
         <RevealGroup stagger={0.04}>
           {category.services.map((service, serviceIndex) => (
             <RevealItem key={service.name} distance={8}>
-              <div
+              <Link
+                href={service.href ?? `/services#${category.id}`}
                 className="group relative block w-full border-b border-border text-left last:border-b-0"
               >
                 {/* Rule that travels in under the row on hover */}
@@ -196,7 +215,7 @@ function ServiceCategory({
                     {service.description}
                   </span>
                 </div>
-              </div>
+              </Link>
             </RevealItem>
           ))}
         </RevealGroup>

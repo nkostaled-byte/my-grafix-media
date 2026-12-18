@@ -1,16 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Kicker } from "@/components/ui/Kicker";
 import { Button } from "@/components/ui/Button";
-import { ThemeProjectImage } from "@/components/ui/ThemeProjectImage";
-import { PointerShift } from "@/components/motion/Pointer";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { EASE, VIEWPORT } from "@/lib/motion";
-import { PROJECTS, type Project } from "@/lib/projects";
+import { Reveal } from "@/components/motion/Reveal";
+import { PROJECTS } from "@/lib/projects";
+import { BrandingFolders, ProjectFolders } from "@/components/work/BrandingFolders";
+import { ClotheslineGallery } from "@/components/work/ClotheslineGallery";
+import { MobileShowcase } from "@/components/work/MobileShowcase";
+import { ProjectCoverflow } from "@/components/work/ProjectCoverflow";
 
 export default function WorkPage() {
   return (
@@ -35,21 +33,91 @@ export default function WorkPage() {
 
         <section className="section-spacing container-padding">
           <div className="mx-auto max-w-[1600px]">
-            <Reveal className="mb-14 flex flex-col gap-6 border-b border-border pb-6 md:mb-20 md:flex-row md:items-end md:justify-between">
+            <Reveal className="mb-10 flex flex-col gap-6 border-b border-border pb-6 md:mb-12 md:flex-row md:items-end md:justify-between">
               <div>
                 <Kicker className="mb-4">Selected Work</Kicker>
                 <h2 className="display-lg text-3xl md:text-4xl lg:text-5xl">
-                  Recent Projects
+                  Move through the work
                 </h2>
               </div>
-              <span className="mono-label text-subtle">{PROJECTS.length} projects</span>
+              <span className="mono-label text-subtle">
+                {PROJECTS.length} websites &amp; apps · drag, scroll or use ← →
+              </span>
             </Reveal>
+            <ProjectCoverflow
+              projects={PROJECTS}
+              label="All My Grafix Media websites and apps"
+            />
+          </div>
+        </section>
 
-            <div className="space-y-20 md:space-y-28">
-              {PROJECTS.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index} />
-              ))}
+        <section className="section-spacing container-padding">
+          <div className="mx-auto max-w-[1600px]">
+            <Reveal className="mb-14 flex flex-col gap-6 border-b border-border pb-6 md:mb-20 md:flex-row md:items-end md:justify-between">
+              <div>
+                <Kicker className="mb-4">In Your Pocket</Kicker>
+                <h2 className="display-lg text-3xl md:text-4xl lg:text-5xl">
+                  PWA &amp; Mobile Apps
+                </h2>
+              </div>
+              <span className="mono-label text-subtle">
+                Installable from the browser · one build for web and phone
+              </span>
+            </Reveal>
+            <MobileShowcase />
+          </div>
+        </section>
+
+        <section className="section-spacing container-padding">
+          <div className="mx-auto max-w-[1600px]">
+            <Reveal className="mb-14 flex flex-col gap-6 border-b border-border pb-6 md:mb-20 md:flex-row md:items-end md:justify-between">
+              <div>
+                <Kicker className="mb-4">Design Folder</Kicker>
+                <h2 className="display-lg text-3xl md:text-4xl lg:text-5xl">
+                  Branding
+                </h2>
+              </div>
+              <span className="mono-label text-subtle">
+                Click a folder to open · tap a mockup to view
+              </span>
+            </Reveal>
+            <div className="flex flex-wrap items-start justify-center gap-x-14 gap-y-16 pt-16 md:pt-10">
+              <BrandingFolders />
             </div>
+          </div>
+        </section>
+
+        <section className="section-spacing container-padding">
+          <div className="mx-auto max-w-[1600px]">
+            <Reveal className="mb-14 flex flex-col gap-6 border-b border-border pb-6 md:mb-20 md:flex-row md:items-end md:justify-between">
+              <div>
+                <Kicker className="mb-4">Brand Projects</Kicker>
+                <h2 className="display-lg text-3xl md:text-4xl lg:text-5xl">
+                  Projects
+                </h2>
+              </div>
+              <span className="mono-label text-subtle">
+                Click a folder to open · tap a mockup to view
+              </span>
+            </Reveal>
+            <div className="flex flex-wrap items-start justify-center gap-x-14 gap-y-16 pt-16 md:pt-10">
+              <ProjectFolders />
+            </div>
+          </div>
+        </section>
+
+        <section className="section-spacing container-padding">
+          <div className="mx-auto max-w-[1600px]">
+            <Reveal className="mb-14 flex flex-col gap-6 border-b border-border pb-6 md:mb-20 md:flex-row md:items-end md:justify-between">
+              <div>
+                <Kicker className="mb-4">On The Line</Kicker>
+                <h2 className="display-lg text-3xl md:text-4xl lg:text-5xl">
+                  Flyers
+                </h2>
+              </div>
+              <span className="mono-label text-subtle">7 prints on a clothesline</span>
+            </Reveal>
+            <ClotheslineGallery />
           </div>
         </section>
 
@@ -75,106 +143,5 @@ export default function WorkPage() {
       </main>
       <Footer />
     </>
-  );
-}
-
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [isHovered, setIsHovered] = useState(false);
-  const isEven = index % 2 === 0;
-
-  return (
-    <Reveal distance={22}>
-      <Link
-        href={`/work/${project.id}`}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="group block"
-        aria-label={`View ${project.title} case study`}
-      >
-        <div
-          className={`grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12 ${
-            isEven ? "" : "lg:grid-flow-dense"
-          }`}
-        >
-          <div
-            className={`relative overflow-hidden rounded-[8px] bg-surface-raised hairline card-hover lg:col-span-7 ${
-              isEven ? "" : "lg:col-start-6"
-            }`}
-          >
-            <div className="relative aspect-[16/10]">
-              <PointerShift className="absolute inset-0" strength={10}>
-                <motion.div
-                  className="relative h-full w-full"
-                  animate={{ scale: isHovered ? 1.03 : 1 }}
-                  transition={{ duration: 0.5, ease: EASE.out }}
-                >
-                  <ThemeProjectImage
-                    src={project.image}
-                    alt={`${project.title} - ${project.description}`}
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
-                  />
-                </motion.div>
-              </PointerShift>
-              <motion.div
-                aria-hidden="true"
-                className="absolute inset-0 origin-top bg-background"
-                initial={{ scaleY: 1 }}
-                whileInView={{ scaleY: 0 }}
-                viewport={VIEWPORT}
-                transition={{ duration: 0.85, ease: EASE.inOut, delay: 0.05 }}
-              />
-            </div>
-          </div>
-
-          <RevealGroup
-            stagger={0.06}
-            className={`space-y-5 lg:col-span-5 ${
-              isEven ? "" : "lg:col-start-1 lg:row-start-1"
-            }`}
-          >
-            <RevealItem>
-              <p className="mono-label mb-3 text-subtle">{project.category}</p>
-              <h3 className="display-lg mb-3 text-2xl transition-colors duration-300 group-hover:text-accent-brand md:text-3xl lg:text-4xl">
-                {project.title}
-              </h3>
-              <p className="mono-label text-subtle">{project.client}</p>
-            </RevealItem>
-
-            <RevealItem>
-              <p className="text-sm leading-relaxed text-muted md:text-base">
-                {project.description}
-              </p>
-            </RevealItem>
-
-            <RevealItem>
-              <div className="flex items-center gap-4 pt-1">
-                <span className="mono-label text-subtle">{project.year}</span>
-                <span className="mono-label flex items-center gap-2 text-foreground transition-colors duration-200 group-hover:text-accent-brand">
-                  View Case Study
-                  <motion.svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    animate={isHovered ? { x: 3 } : { x: 0 }}
-                    transition={{ duration: 0.25 }}
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 8H13M13 8L9 4M13 8L9 12"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </motion.svg>
-                </span>
-              </div>
-            </RevealItem>
-          </RevealGroup>
-        </div>
-      </Link>
-    </Reveal>
   );
 }

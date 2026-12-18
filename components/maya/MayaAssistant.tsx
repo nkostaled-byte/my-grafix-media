@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import type { UIEvent } from "react";
+import { EyeTracker } from "@/components/maya/EyeTracker";
 
 type Role = "user" | "assistant";
 type Message = { role: Role; content: string };
@@ -125,19 +126,26 @@ export function MayaAssistant() {
 
   return (
     <>
-      <motion.button
-        type="button"
+      <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8, duration: 0.45 }}
-        onClick={() => setOpen(true)}
-        aria-label="Open Maya assistant"
-        aria-expanded={open}
-        className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-40 inline-flex h-11 items-center gap-2.5 rounded-[6px] bg-background/90 px-5 text-sm font-medium text-foreground hairline backdrop-blur-xl transition-all duration-200 ease-out hover:bg-surface-raised hover:hairline-strong active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+        className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 flex items-center gap-2.5"
       >
-        <MayaMark compact />
-        <span>Ask Maya</span>
-      </motion.button>
+        <span className="mono-label pointer-events-none hidden rounded-[6px] border border-border bg-background/90 px-3 py-2 text-sm font-medium text-foreground shadow-[0_10px_24px_-16px_rgba(20,14,8,.5)] backdrop-blur-xl sm:inline-block">
+          Ask Maya
+        </span>
+        <div className="maya-eye group relative flex h-[74px] w-[74px] items-center justify-center rounded-full border border-border bg-background/85 shadow-[0_16px_34px_-16px_rgba(20,14,8,.5)] backdrop-blur-xl transition-transform duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97]">
+          <EyeTracker size={56} shape="Ball" follow={70} bounce={36} within="body" />
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open Maya assistant"
+            aria-expanded={open}
+            className="absolute inset-0 z-10 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+          />
+        </div>
+      </motion.div>
 
       <AnimatePresence>
         {open && (
@@ -163,7 +171,12 @@ export function MayaAssistant() {
             >
               <div className="flex shrink-0 items-center justify-between border-b border-border pl-5 pr-2.5 py-2.5">
                 <div className="flex items-center gap-3">
-                  <MayaMark />
+                  <span
+                    aria-hidden="true"
+                    className="maya-eye flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-border bg-background"
+                  >
+                    <EyeTracker size={32} shape="Ball" idle />
+                  </span>
                   <div>
                     <h2 id="maya-title" className="text-sm font-semibold tracking-[-0.02em]">
                       Maya
@@ -317,13 +330,3 @@ function MayaReply({ content, onNavigate }: { content: string; onNavigate: () =>
   );
 }
 
-function MayaMark({ compact = false }: { compact?: boolean }) {
-  return (
-    <span aria-hidden="true" className={compact ? "grid h-4 w-4 grid-cols-2 overflow-hidden rounded-[4px]" : "grid h-8 w-8 grid-cols-2 overflow-hidden rounded-[6px]"}>
-      <span className="bg-[#FF7A1A]" />
-      <span className="bg-[#F5B98D]" />
-      <span className="bg-[#C2410C]" />
-      <span className="bg-[#8A8073]" />
-    </span>
-  );
-}

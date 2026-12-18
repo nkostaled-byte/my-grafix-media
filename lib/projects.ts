@@ -29,11 +29,11 @@ export const PROJECTS: Project[] = [
     category: "Digital · Platform",
     description:
       "A full business operating system for bookings, POS, orders, inventory, invoicing, customers and reporting.",
-    image: "/images/projects/my-business-os.webp",
+    image: "/images/projects/my-business-os-v2.webp",
     gallery: [
-      "/images/projects/my-business-os-pricing.webp",
-      "/images/projects/my-business-os-features.webp",
-      "/images/projects/my-business-os-hosting.webp",
+      "/images/projects/my-business-os-pricing-v2.webp",
+      "/images/projects/my-business-os-features-v2.webp",
+      "/images/projects/my-business-os-hosting-v2.webp",
     ],
     year: "2026",
     url: "https://dashboard.mygrafixmedia.com/",
@@ -59,9 +59,9 @@ export const PROJECTS: Project[] = [
     category: "Digital · PWA",
     description:
       "A cinematic restaurant, lounge and detailing destination — a full website on desktop that installs as an app on mobile.",
-    image: "/images/projects/mgiftana.webp",
+    image: "/images/projects/mgiftana-dining.webp",
     gallery: [
-      "/images/projects/mgiftana-dining.webp",
+      "/images/projects/mgiftana.webp",
       "/images/projects/mgiftana-detailing.webp",
       "/images/projects/mgiftana-events.webp",
     ],
@@ -154,13 +154,14 @@ export const PROJECTS: Project[] = [
     category: "Digital · Enquiries",
     description:
       "An event infrastructure website with service showcase, gallery, theme switching and quote enquiries.",
-    image: "/images/projects/one-umbrella-events.webp",
+    image: "/images/projects/one-umbrella-events-light.webp",
     gallery: [
       "/images/projects/one-umbrella-events-services.webp",
       "/images/projects/one-umbrella-events-gallery.webp",
       "/images/projects/one-umbrella-events-about.webp",
     ],
     year: "2026",
+    url: "https://one-umbrella-events-solutions.mygrafixmedia.com/",
     summary:
       "A polished event-services site that makes complex setups feel easy to book.",
     challenge:
@@ -231,6 +232,35 @@ export const PROJECTS: Project[] = [
       "Online checkout",
       "Gallery and content",
       "Mobile experience",
+    ],
+  },
+  {
+    id: "crumbly",
+    title: "Crumbly",
+    client: "Crumbly — Small-batch cookies",
+    category: "Digital · E-commerce",
+    description:
+      "A playful small-batch cookie bakery site with a flavour slideshow, basket drawer and wholesale enquiries.",
+    image: "/images/projects/crumbly.webp",
+    gallery: [
+      "/images/projects/crumbly-flavours.webp",
+      "/images/projects/crumbly-story.webp",
+      "/images/projects/crumbly-box.webp",
+    ],
+    year: "2026",
+    url: "https://crumbly.mygrafixmedia.com/",
+    summary:
+      "A cookie brand with real personality: four flavours, a manual slideshow and a basket that turns browsing into an order.",
+    challenge:
+      "Crumbly needed a bakery site that felt as playful as the cookies while keeping ordering simple: pick flavours, build a box and send the order without a heavy checkout.",
+    approach:
+      "We built a single-page site around a manual flavour slideshow, bold colour-coded flavour cards and a basket drawer that remembers selections across visits before handing the order over by email.",
+    deliverables: [
+      "Single-page website",
+      "Flavour slideshow",
+      "Basket drawer with saved orders",
+      "Wholesale enquiry flow",
+      "Responsive mobile experience",
     ],
   },
 ];
