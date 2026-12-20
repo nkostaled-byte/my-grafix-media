@@ -37,7 +37,9 @@ export const SHOWCASES: Record<ShowcaseKey, Showcase> = {
     description:
       "Brand identities carried straight through into the websites and platforms customers use. Browse the projects, open a case study, or visit each one live.",
     projectIds: [
+      "hulpak",
       "blackdoll-winery",
+      "moni",
       "kueen",
       "mgiftana",
       "one-umbrella-events",

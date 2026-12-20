@@ -4,7 +4,7 @@ import { LegalPageShell, type LegalSection } from "@/components/legal/LegalSecti
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "How My Grafix Media collects, uses, stores and protects personal information, including the Maya website assistant.",
+    "How My Grafix Media collects, uses, stores and protects personal information, including the Ethan website assistant.",
 };
 
 const sections: LegalSection[] = [
@@ -49,7 +49,7 @@ const sections: LegalSection[] = [
           "Business information",
           "Information contained in messages or enquiries",
           "Information submitted through forms",
-          "Information provided during conversations with Maya",
+          "Information provided during conversations with Ethan",
           "Other information you voluntarily provide to us",
         ],
       },
@@ -98,7 +98,7 @@ const sections: LegalSection[] = [
           "Manage client relationships",
           "Improve our website and services",
           "Provide customer support",
-          "Operate and improve Maya, our website AI assistant",
+          "Operate and improve Ethan, our website AI assistant",
           "Qualify project enquiries",
           "Identify appropriate My Grafix Media services",
           "Prevent abuse, fraud or security incidents",
@@ -115,15 +115,15 @@ const sections: LegalSection[] = [
     ],
   },
   {
-    heading: "4. Maya — Our Website AI Assistant",
+    heading: "4. Ethan — Our Website AI Assistant",
     blocks: [
       {
         kind: "p",
-        text: "Our website may provide access to Maya, an AI-powered assistant designed to help visitors understand My Grafix Media's services and determine how we may be able to assist with a project.",
+        text: "Our website may provide access to Ethan, an AI-powered assistant designed to help visitors understand My Grafix Media's services and determine how we may be able to assist with a project.",
       },
       {
         kind: "p",
-        text: "Maya may process information that you voluntarily provide during a conversation, including:",
+        text: "Ethan may process information that you voluntarily provide during a conversation, including:",
       },
       {
         kind: "ul",
@@ -139,19 +139,19 @@ const sections: LegalSection[] = [
       },
       {
         kind: "p",
-        text: "Maya is intended to provide general information and assist with enquiries.",
+        text: "Ethan is intended to provide general information and assist with enquiries.",
       },
       {
         kind: "p",
-        text: "Maya may not always provide complete or accurate information. AI-generated responses should not be treated as a binding quotation, contract, technical specification or professional advice.",
+        text: "Ethan may not always provide complete or accurate information. AI-generated responses should not be treated as a binding quotation, contract, technical specification or professional advice.",
       },
       {
         kind: "p",
-        text: "Where Maya is uncertain about an important question, the conversation may be escalated to a member of the My Grafix Media team for human review.",
+        text: "Where Ethan is uncertain about an important question, the conversation may be escalated to a member of the My Grafix Media team for human review.",
       },
       {
         kind: "p",
-        text: "If you provide information to Maya, you acknowledge that the information may be processed for the purposes described in this Privacy Policy.",
+        text: "If you provide information to Ethan, you acknowledge that the information may be processed for the purposes described in this Privacy Policy.",
       },
     ],
   },
@@ -164,7 +164,7 @@ const sections: LegalSection[] = [
       },
       {
         kind: "p",
-        text: "For example, if Maya cannot confidently answer a question, relevant conversation information may be provided to a team member so that we can provide a more accurate response.",
+        text: "For example, if Ethan cannot confidently answer a question, relevant conversation information may be provided to a team member so that we can provide a more accurate response.",
       },
       {
         kind: "p",
@@ -457,7 +457,7 @@ export default function PrivacyPage() {
         lastUpdated="12 September 2026"
         intro={[
           "My Grafix Media (“My Grafix Media”, “we”, “us”, or “our”) respects your privacy and is committed to protecting your personal information.",
-          "This Privacy Policy explains how we collect, use, store, protect and otherwise process personal information when you visit https://mygrafixmedia.com, communicate with us, use our website assistant Maya, submit an enquiry, request our services, or otherwise interact with us.",
+          "This Privacy Policy explains how we collect, use, store, protect and otherwise process personal information when you visit https://mygrafixmedia.com, communicate with us, use our website assistant Ethan, submit an enquiry, request our services, or otherwise interact with us.",
           "We aim to process personal information responsibly and in accordance with applicable South African privacy laws, including the Protection of Personal Information Act 4 of 2013 (POPIA), where applicable.",
         ]}
         sections={sections}

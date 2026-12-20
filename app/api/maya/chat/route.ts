@@ -8,7 +8,7 @@ import { sanitizeLead, shouldSubmitLead, submitMayaLead } from "@/lib/maya-lead"
 export const runtime = "nodejs";
 
 /**
- * Maya chat — direct OpenRouter (OpenAI-compatible) chat completion.
+ * Ethan chat — direct OpenRouter (OpenAI-compatible) chat completion.
  * Same-origin route keeps the OpenRouter key server-side. Voice shares
  * this same agent; it is only another input/output interface.
  */
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { success: false, error: "Maya is temporarily unavailable." },
+      { success: false, error: "Ethan is temporarily unavailable." },
       { status: 503 }
     );
   }
@@ -169,10 +169,10 @@ export async function POST(request: Request) {
 
     if (!upstream.ok || !data?.choices?.length) {
       const errorDetail = data?.error?.message || upstream.statusText || "Unknown error";
-      console.error(`[Maya API Error] ${upstream.status}: ${errorDetail}`);
+      console.error(`[Ethan API Error] ${upstream.status}: ${errorDetail}`);
 
       return NextResponse.json(
-        { success: false, error: "Maya is temporarily unavailable." },
+        { success: false, error: "Ethan is temporarily unavailable." },
         { status: upstream.status >= 500 ? 502 : 502 }
       );
     }
@@ -212,7 +212,7 @@ export async function POST(request: Request) {
     );
   } catch {
     return NextResponse.json(
-      { success: false, error: "Maya is temporarily unavailable." },
+      { success: false, error: "Ethan is temporarily unavailable." },
       { status: 502 }
     );
   } finally {

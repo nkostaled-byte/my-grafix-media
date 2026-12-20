@@ -49,7 +49,7 @@ const SCENARIOS: Scenario[] = [
     caption: "An enquiry arrives and is qualified before it goes cold.",
     steps: [
       { text: "New enquiry", node: 0 },
-      { text: "Maya opens the conversation", node: 1 },
+      { text: "Ethan opens the conversation", node: 1 },
       { text: "Need and fit assessed", node: 2 },
       { text: "Logged for follow-up", node: 3 },
       { text: "Human takes it forward", node: 4 },
@@ -61,7 +61,7 @@ const SCENARIOS: Scenario[] = [
     caption: "A question is answered without anyone stopping what they are doing.",
     steps: [
       { text: "Question received", node: 0 },
-      { text: "Maya reads the intent", node: 1 },
+      { text: "Ethan reads the intent", node: 1 },
       { text: "Knowledge matched", node: 2 },
       { text: "Reply prepared", node: 3 },
       { text: "Customer answered", node: 5 },
@@ -85,7 +85,7 @@ const SCENARIOS: Scenario[] = [
     caption: "When it matters, a person steps in — and knows why.",
     steps: [
       { text: "Complex request", node: 0 },
-      { text: "Maya reaches its limit", node: 1 },
+      { text: "Ethan reaches its limit", node: 1 },
       { text: "Routed with full context", node: 4 },
       { text: "Human responds", node: 4 },
       { text: "Customer informed", node: 5 },

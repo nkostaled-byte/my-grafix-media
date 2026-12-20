@@ -244,13 +244,13 @@ const sections: LegalSection[] = [
     ],
   },
   {
-    heading: "9. Maya",
+    heading: "9. Ethan",
     blocks: [
       {
         kind: "p",
-        text: "Maya is an AI-powered website assistant intended to help visitors understand My Grafix Media and explore potential services.",
+        text: "Ethan is an AI-powered website assistant intended to help visitors understand My Grafix Media and explore potential services.",
       },
-      { kind: "p", text: "Maya does not:" },
+      { kind: "p", text: "Ethan does not:" },
       {
         kind: "ul",
         items: [

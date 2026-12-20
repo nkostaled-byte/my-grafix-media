@@ -93,7 +93,7 @@ export function shouldSubmitLead(
     return true;
   }
 
-  // If Maya's last message asked for contact info and the user provided it
+  // If Ethan's last message asked for contact info and the user provided it
   const lastAssistantMsg = [...history].reverse().find((m) => m.role === "assistant")?.content.toLowerCase() || "";
   if (
     lastAssistantMsg.includes("email") ||
@@ -129,7 +129,7 @@ export async function submitMayaLead(
   // Construct conversation summary for details field
   const recentHistorySummary = history
     .slice(-4)
-    .map((h) => `${h.role === "user" ? "Visitor" : "Maya"}: ${h.content}`)
+    .map((h) => `${h.role === "user" ? "Visitor" : "Ethan"}: ${h.content}`)
     .join("\n");
 
   const detailsParts = [
@@ -140,7 +140,7 @@ export async function submitMayaLead(
   ].filter(Boolean).join("\n\n").slice(0, 2000);
 
   // Customer object MUST have name and email for the upstream API
-  const customerName = lead.name || "Maya Website Lead";
+  const customerName = lead.name || "Ethan Website Lead";
   const customerEmail = lead.email || `phone-lead-${Date.now()}@mygrafixmedia.com`;
 
   const payload = {
@@ -157,7 +157,7 @@ export async function submitMayaLead(
       phone: lead.phone || "",
       budget: lead.budget || "",
       timeline: lead.timeline || "",
-      source: "Maya AI Concierge",
+      source: "Ethan AI Concierge",
     },
     website: "https://mygrafixmedia.com",
   };

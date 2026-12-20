@@ -553,3 +553,103 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .maya-eye .eyt-say { display: none; }
+
+/* ── Clients marquee ────────────────────────────────────────
+   Two identical lists scroll as one track; the track moves by
+   exactly half its width so the loop is seamless. Pauses on hover,
+   and stops as a wrapped list under reduced motion. */
+@keyframes clients-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes clients-marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.clients-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: clients-marquee 42s linear infinite;
+}
+
+.clients-marquee-track-reverse {
+  animation-name: clients-marquee-reverse;
+}
+
+.clients-marquee:hover .clients-marquee-track,
+.clients-marquee:focus-within .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+.clients-marquee-list {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.clients-marquee-list li {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.clients-marquee-dot {
+  width: 0.3125rem;
+  height: 0.3125rem;
+  flex: none;
+  border-radius: 9999px;
+  background: rgb(var(--color-accent-brand));
+}
+
+@media (min-width: 768px) {
+  .clients-marquee-list {
+    gap: 3rem;
+    padding-right: 3rem;
+    font-size: 1.5rem;
+  }
+
+  .clients-marquee-list li {
+    gap: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee-track {
+    width: auto;
+    animation: none;
+  }
+
+  .clients-marquee-reverse-strip {
+    display: none;
+  }
+
+  .clients-marquee-list[aria-hidden="true"] {
+    display: none;
+  }
+
+  .clients-marquee-list {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 0 var(--container-padding);
+    white-space: normal;
+  }
+
+  .clients-marquee-list li {
+    gap: 0.75rem;
+  }
+
+  .clients-marquee-fade {
+    display: none;
+  }
+}

@@ -31,7 +31,7 @@ const starters = [
 const welcome: Message = {
   role: "assistant",
   content:
-    "Hi, I’m Maya. I can help you explore My Grafix Media, find the right direction for your business, or help you start a project.",
+    "Hi, I’m Ethan. I can help you explore My Grafix Media, find the right direction for your business, or help you start a project.",
 };
 
 const EASE = [0.33, 1, 0.68, 1] as const;
@@ -58,7 +58,7 @@ export function MayaAssistant() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
-  /* Sections can open the existing Maya rather than duplicating her. */
+  /* Sections can open the existing Ethan rather than duplicating him. */
   useEffect(() => {
     const openFromSection = () => setOpen(true);
     window.addEventListener("maya:open", openFromSection);
@@ -107,7 +107,7 @@ export function MayaAssistant() {
         }),
       });
       const payload = await response.json().catch(() => null);
-      if (!response.ok || !payload?.success) throw new Error("Maya unavailable");
+      if (!response.ok || !payload?.success) throw new Error("Ethan unavailable");
 
       const data = payload.data as MayaResponse;
       setMessages((current) => [
@@ -133,14 +133,14 @@ export function MayaAssistant() {
         className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 flex items-center gap-2.5"
       >
         <span className="mono-label pointer-events-none hidden rounded-[6px] border border-border bg-background/90 px-3 py-2 text-sm font-medium text-foreground shadow-[0_10px_24px_-16px_rgba(20,14,8,.5)] backdrop-blur-xl sm:inline-block">
-          Ask Maya
+          Ask Ethan
         </span>
         <div className="maya-eye group relative flex h-[74px] w-[74px] items-center justify-center rounded-full border border-border bg-background/85 shadow-[0_16px_34px_-16px_rgba(20,14,8,.5)] backdrop-blur-xl transition-transform duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97]">
           <EyeTracker size={56} shape="Ball" follow={70} bounce={36} within="body" />
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open Maya assistant"
+            aria-label="Open Ethan assistant"
             aria-expanded={open}
             className="absolute inset-0 z-10 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
           />
@@ -152,7 +152,7 @@ export function MayaAssistant() {
           <>
             <motion.button
               type="button"
-              aria-label="Close Maya assistant"
+              aria-label="Close Ethan assistant"
               onClick={closePanel}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -179,7 +179,7 @@ export function MayaAssistant() {
                   </span>
                   <div>
                     <h2 id="maya-title" className="text-sm font-semibold tracking-[-0.02em]">
-                      Maya
+                      Ethan
                     </h2>
                     <p className="mono-label text-subtle">My Grafix Media concierge</p>
                   </div>
@@ -187,7 +187,7 @@ export function MayaAssistant() {
                 <button
                   type="button"
                   onClick={closePanel}
-                  aria-label="Close Maya"
+                  aria-label="Close Ethan"
                   className="flex h-11 w-11 items-center justify-center rounded-[8px] text-muted transition-colors duration-200 hover:bg-surface-raised hover:text-foreground"
                 >
                   <span aria-hidden="true" className="text-lg leading-none">×</span>
@@ -234,9 +234,9 @@ export function MayaAssistant() {
                   {sending && (
                     <p
                       className="mono-label flex items-center gap-2 text-subtle"
-                      aria-label="Maya is responding"
+                      aria-label="Ethan is responding"
                     >
-                      Maya is responding
+                      Ethan is responding
                       <span className="flex items-center gap-1" aria-hidden="true">
                         {[0, 1, 2].map((i) => (
                           <span
@@ -264,13 +264,13 @@ export function MayaAssistant() {
 
               <div className="shrink-0 border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                 <form onSubmit={(event) => { event.preventDefault(); void sendMessage(); }} className="flex items-center gap-2">
-                  <label htmlFor="maya-message" className="sr-only">Message Maya</label>
+                  <label htmlFor="maya-message" className="sr-only">Message Ethan</label>
                   <input
                     ref={inputRef}
                     id="maya-message"
                     value={input}
                     onChange={(event) => setInput(event.target.value)}
-                    placeholder="Ask Maya anything…"
+                    placeholder="Ask Ethan anything…"
                     maxLength={1200}
                     disabled={sending}
                     className="min-w-0 flex-1 rounded-[8px] bg-surface-raised px-3.5 py-2.5 text-base text-foreground border border-border outline-none transition-colors placeholder:text-subtle focus:border-accent-brand"
@@ -295,7 +295,7 @@ export function MayaAssistant() {
 }
 
 /**
- * Maya never spits a raw URL into the conversation: any link she
+ * Ethan never spits a raw URL into the conversation: any link he
  * returns is rendered as a real button that navigates there.
  */
 const URL_SPLIT = /(https?:\/\/[^\s]+)/g;

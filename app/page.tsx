@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
+import { ClientsMarquee } from "@/components/home/ClientsMarquee";
 import { Introduction } from "@/components/home/Introduction";
 import { Pillars } from "@/components/home/Pillars";
 import { SelectedWork } from "@/components/home/SelectedWork";
@@ -45,6 +46,7 @@ export default function Home() {
 
       <main>
         <Hero />
+        <ClientsMarquee />
         <Introduction />
         <Pillars />
         <SelectedWork />

@@ -53,6 +53,35 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "crumbly",
+    title: "Crumbly",
+    client: "Crumbly — Small-batch cookies",
+    category: "Digital · E-commerce",
+    description:
+      "A playful small-batch cookie bakery site with a flavour slideshow, basket drawer and wholesale enquiries.",
+    image: "/images/projects/crumbly.webp",
+    gallery: [
+      "/images/projects/crumbly-flavours.webp",
+      "/images/projects/crumbly-story.webp",
+      "/images/projects/crumbly-box.webp",
+    ],
+    year: "2026",
+    url: "https://crumbly.mygrafixmedia.com/",
+    summary:
+      "A cookie brand with real personality: four flavours, a manual slideshow and a basket that turns browsing into an order.",
+    challenge:
+      "Crumbly needed a bakery site that felt as playful as the cookies while keeping ordering simple: pick flavours, build a box and send the order without a heavy checkout.",
+    approach:
+      "We built a single-page site around a manual flavour slideshow, bold colour-coded flavour cards and a basket drawer that remembers selections across visits before handing the order over by email.",
+    deliverables: [
+      "Single-page website",
+      "Flavour slideshow",
+      "Basket drawer with saved orders",
+      "Wholesale enquiry flow",
+      "Responsive mobile experience",
+    ],
+  },
+  {
     id: "mgiftana",
     title: "Mgiftana Carwash & Lounge",
     client: "Mgiftana, Clayville",
@@ -235,32 +264,63 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: "crumbly",
-    title: "Crumbly",
-    client: "Crumbly — Small-batch cookies",
-    category: "Digital · E-commerce",
+    id: "hulpak",
+    title: "Hulpak",
+    client: "Hulpak (Pty) Ltd",
+    category: "Digital · Website",
     description:
-      "A playful small-batch cookie bakery site with a flavour slideshow, basket drawer and wholesale enquiries.",
-    image: "/images/projects/crumbly.webp",
+      "A product-led website for an aluminium food packaging manufacturer, with a filterable container catalogue, product details, recipes and sustainability story.",
+    image: "/images/projects/hulpak.webp",
     gallery: [
-      "/images/projects/crumbly-flavours.webp",
-      "/images/projects/crumbly-story.webp",
-      "/images/projects/crumbly-box.webp",
+      "/images/projects/hulpak-products.webp",
+      "/images/projects/hulpak-sustainability.webp",
+      "/images/projects/hulpak-recipes.webp",
     ],
     year: "2026",
-    url: "https://crumbly.mygrafixmedia.com/",
+    url: "https://hulpak.co.za/",
+    featured: true,
     summary:
-      "A cookie brand with real personality: four flavours, a manual slideshow and a basket that turns browsing into an order.",
+      "A clean, green product website that makes a large aluminium container catalogue easy to browse.",
     challenge:
-      "Crumbly needed a bakery site that felt as playful as the cookies while keeping ordering simple: pick flavours, build a box and send the order without a heavy checkout.",
+      "Hulpak needed one website to present hundreds of aluminium food containers and their specifications while telling a clear sustainability story and helping food businesses find the right container.",
     approach:
-      "We built a single-page site around a manual flavour slideshow, bold colour-coded flavour cards and a basket drawer that remembers selections across visits before handing the order over by email.",
+      "We built a product-led site with category filters, detailed product pages, a recipes section and a sustainability narrative that keeps Hulpak's green identity consistent throughout.",
     deliverables: [
-      "Single-page website",
-      "Flavour slideshow",
-      "Basket drawer with saved orders",
-      "Wholesale enquiry flow",
-      "Responsive mobile experience",
+      "Website design",
+      "Product catalogue and filters",
+      "Product detail pages",
+      "Recipes and sustainability content",
+      "Responsive experience",
+    ],
+  },
+  {
+    id: "moni",
+    title: "Moni Attorneys",
+    client: "Moni Attorneys Inc.",
+    category: "Design · Digital",
+    description:
+      "A professional law-firm website for a labour law specialist, with clear paths for employers and employees, firm profile, media and direct contact enquiries.",
+    image: "/images/projects/moni.webp",
+    gallery: [
+      "/images/projects/moni-services.webp",
+      "/images/projects/moni-about.webp",
+      "/images/projects/moni-contact.webp",
+    ],
+    year: "2026",
+    url: "https://moni.co.za/",
+    featured: true,
+    summary:
+      "A clear, credible legal website that makes specialist labour-law services easy to understand for both employers and employees.",
+    challenge:
+      "Moni Attorneys needed a digital home that explained its specialist labour-law offering to both employers and employees while making it easy to get in touch.",
+    approach:
+      "We built the site around two clear service paths, a concise view of the firm's purpose and scope, media and blog content, and a direct contact form in a calm, professional legal aesthetic.",
+    deliverables: [
+      "Website design",
+      "Employer and employee service sections",
+      "Firm profile and scope",
+      "Media and blog",
+      "Contact enquiry form",
     ],
   },
 ];
