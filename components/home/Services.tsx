@@ -21,7 +21,7 @@ const serviceCategories: {
     id: "design",
     title: "Design",
     description:
-      "Brand identity, graphic design, and campaigns. We create visuals that stick.",
+      "Brand identity, graphic design, motion graphics and campaigns. We create visuals that stick.",
     services: [
       {
         name: "Brand Identity",
@@ -31,6 +31,10 @@ const serviceCategories: {
       {
         name: "Graphic Design",
         description: "Marketing materials, presentations, print",
+      },
+      {
+        name: "Motion Graphics",
+        description: "Video ads, product launches, brand films, reels, kinetic type",
       },
       {
         name: "Campaign Creative",

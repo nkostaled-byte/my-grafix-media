@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 
 const projectTypes = [
   "Brand Identity",
+  "Motion Graphics",
   "Website",
   "E-commerce",
   "Web Application",

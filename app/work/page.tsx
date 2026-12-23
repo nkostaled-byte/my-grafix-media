@@ -9,6 +9,8 @@ import { BrandingFolders, ProjectFolders } from "@/components/work/BrandingFolde
 import { ClotheslineGallery } from "@/components/work/ClotheslineGallery";
 import { MobileShowcase } from "@/components/work/MobileShowcase";
 import { ProjectCoverflow } from "@/components/work/ProjectCoverflow";
+import { MotionGraphicsShowcase } from "@/components/work/MotionGraphicsShowcase";
+import { MOTION_WORKS } from "@/lib/motion-works";
 
 export default function WorkPage() {
   return (
@@ -118,6 +120,31 @@ export default function WorkPage() {
               <span className="mono-label text-subtle">7 prints on a clothesline</span>
             </Reveal>
             <ClotheslineGallery />
+          </div>
+        </section>
+
+        <section id="motion" className="section-spacing container-padding scroll-mt-24">
+          <div className="mx-auto max-w-[1600px]">
+            <Reveal className="mb-10 flex flex-col gap-6 border-b border-border pb-6 md:mb-12 md:flex-row md:items-end md:justify-between">
+              <div>
+                <Kicker className="mb-4">Motion Graphics</Kicker>
+                <h2 className="display-lg text-3xl md:text-4xl lg:text-5xl">
+                  Stories that move.
+                </h2>
+              </div>
+              <span className="mono-label max-w-md text-subtle md:text-right">
+                {MOTION_WORKS.length} films · brand ads, product launches, reels
+                &amp; kinetic type · click to play
+              </span>
+            </Reveal>
+            <Reveal className="mb-10 max-w-3xl md:mb-12">
+              <p className="text-base leading-relaxed text-muted md:text-lg">
+                Motion graphics for ads, product launches, social campaigns and
+                brand stories. Every tile previews on a silent loop. Click any
+                film to watch the full piece with sound.
+              </p>
+            </Reveal>
+            <MotionGraphicsShowcase />
           </div>
         </section>
 

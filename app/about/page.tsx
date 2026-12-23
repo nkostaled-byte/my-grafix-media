@@ -36,6 +36,7 @@ const capabilities = [
       "Brand Strategy",
       "Visual Identity",
       "Graphic Design",
+      "Motion Graphics",
       "Creative Direction",
       "Print & Digital Design",
       "Packaging Design",

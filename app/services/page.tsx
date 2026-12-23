@@ -25,7 +25,7 @@ const serviceCategories: {
     id: "design",
     title: "Design",
     description:
-      "Visual identity and creative work that makes your business unmistakable. From brand strategy to finished assets, we create design systems that work across every touchpoint.",
+      "Visual identity, motion graphics and creative work that makes your business unmistakable. From brand strategy to finished films and assets, we create design systems that work across every touchpoint.",
     services: [
       {
         name: "Brand Identity",
@@ -37,6 +37,11 @@ const serviceCategories: {
         name: "Graphic Design",
         description:
           "Marketing materials, presentations, social media graphics, and print design that maintains consistency and elevates your brand.",
+      },
+      {
+        name: "Motion Graphics",
+        description:
+          "Video ads, product launch films, brand films, social reels, explainers and kinetic typography that bring campaigns and products to life.",
       },
       {
         name: "Campaign Creative",
@@ -155,7 +160,7 @@ const serviceCategories: {
 const problems = [
   {
     heading: "Need a stronger digital presence?",
-    matches: ["Brand identity", "Website", "Digital design"],
+    matches: ["Brand identity", "Motion graphics, ads & launches", "Website", "Digital design"],
     anchor: "design",
   },
   {

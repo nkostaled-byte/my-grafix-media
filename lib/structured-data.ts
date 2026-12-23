@@ -30,6 +30,9 @@ export function generateOrganizationSchema() {
       "Progressive Web Apps",
       "Brand Identity",
       "Graphic Design",
+      "Motion Graphics",
+      "Video Ads",
+      "Product Launch Videos",
       "E-commerce",
       "AI Automation",
       "Business Automation",
@@ -112,6 +115,20 @@ export function generateServiceSchema() {
               itemOffered: {
                 "@type": "Service",
                 name: "Graphic Design",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Motion Graphics",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Video Ads and Product Launch Films",
               },
             },
           ],

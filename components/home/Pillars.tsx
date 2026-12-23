@@ -16,12 +16,12 @@ const pillars: {
     id: "design",
     title: "Design",
     description:
-      "How your business looks matters. We create brand identities, graphic design, campaigns, and marketing materials that people actually notice.",
+      "How your business looks matters. We create brand identities, graphic design, motion graphics for ads and launches, and campaigns that people actually notice.",
     services: [
       "Brand Identity",
       "Graphic Design",
+      "Motion Graphics",
       "Campaign Creative",
-      "Marketing Materials",
       "Packaging Design",
       "Creative Direction",
     ],

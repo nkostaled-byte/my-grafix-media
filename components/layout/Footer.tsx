@@ -5,7 +5,7 @@ const footerSections = [
   {
     title: "Services",
     links: [
-      { label: "Branding & Design", href: "/services#design" },
+      { label: "Branding, Design & Motion", href: "/services#design" },
       { label: "Web Development", href: "/services#digital" },
       { label: "AI & Automation", href: "/services#intelligence" },
     ],

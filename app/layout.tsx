@@ -27,9 +27,13 @@ export const metadata: Metadata = {
     template: "%s — My Grafix Media",
   },
   description:
-    "My Grafix Media combines design, digital experiences and intelligent systems to help ambitious businesses stand out, work smarter and move forward.",
+    "My Grafix Media combines design, motion graphics, digital experiences and intelligent systems to help ambitious businesses stand out, work smarter and move forward.",
   keywords: [
     "design agency",
+    "motion graphics",
+    "video ads",
+    "product launch videos",
+    "brand films",
     "web development",
     "mobile app development",
     "progressive web apps",
@@ -50,7 +54,7 @@ export const metadata: Metadata = {
     url: "https://mygrafixmedia.com",
     title: "My Grafix Media — Design · Digital · Intelligence",
     description:
-      "My Grafix Media combines design, digital experiences and intelligent systems to help ambitious businesses stand out, work smarter and move forward.",
+      "My Grafix Media combines design, motion graphics, digital experiences and intelligent systems to help ambitious businesses stand out, work smarter and move forward.",
     siteName: "My Grafix Media",
     images: [
       {
@@ -66,7 +70,7 @@ export const metadata: Metadata = {
     images: ["/og/my-grafix-media-og.jpg"],
     title: "My Grafix Media — Design · Digital · Intelligence",
     description:
-      "My Grafix Media combines design, digital experiences and intelligent systems to help ambitious businesses stand out, work smarter and move forward.",
+      "My Grafix Media combines design, motion graphics, digital experiences and intelligent systems to help ambitious businesses stand out, work smarter and move forward.",
   },
   robots: {
     index: true,
