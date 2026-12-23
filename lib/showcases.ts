@@ -39,8 +39,8 @@ export const SHOWCASES: Record<ShowcaseKey, Showcase> = {
     projectIds: [
       "hulpak",
       "blackdoll-winery",
-      "moni",
       "kueen",
+      "nons-beauty",
       "mgiftana",
       "one-umbrella-events",
       "luxury-barbershop",

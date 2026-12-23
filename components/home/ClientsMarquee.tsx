@@ -5,7 +5,7 @@
  */
 const CLIENTS = [
   "Hulpak",
-  "Moni Attorneys",
+  "Nons Beauty",
   "Blackdoll Winery",
   "Mgiftana Carwash & Lounge",
   "One Umbrella Events Solutions",
