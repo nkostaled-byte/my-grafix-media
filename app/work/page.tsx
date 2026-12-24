@@ -89,7 +89,7 @@ export default function WorkPage() {
           </div>
         </section>
 
-        <section className="section-spacing container-padding">
+        <section id="projects" className="section-spacing container-padding scroll-mt-24">
           <div className="mx-auto max-w-[1600px]">
             <Reveal className="mb-14 flex flex-col gap-6 border-b border-border pb-6 md:mb-20 md:flex-row md:items-end md:justify-between">
               <div>

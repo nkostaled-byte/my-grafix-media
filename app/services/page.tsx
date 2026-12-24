@@ -37,11 +37,13 @@ const serviceCategories: {
         name: "Graphic Design",
         description:
           "Marketing materials, presentations, social media graphics, and print design that maintains consistency and elevates your brand.",
+        href: "/work#projects",
       },
       {
         name: "Motion Graphics",
         description:
           "Video ads, product launch films, brand films, social reels, explainers and kinetic typography that bring campaigns and products to life.",
+        href: "/work#motion",
       },
       {
         name: "Campaign Creative",
@@ -383,19 +385,17 @@ function ServiceCategory({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {category.services.map((service, serviceIndex) => {
             const cardClass =
-              "group block w-full rounded-[8px] bg-background p-8 text-left hairline transition-colors duration-300 hover:hairline-strong";
+              "group block w-full cursor-pointer rounded-[8px] bg-background p-8 text-left hairline transition-colors duration-300 hover:hairline-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand";
             const content = (
               <>
                 <h3 className="display-lg mb-4 text-xl transition-colors duration-200 group-hover:text-accent-brand md:text-2xl">
                   {service.name}
-                  {service.href && (
-                    <span
-                      aria-hidden="true"
-                      className="ml-2 inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-                    >
-                      →
-                    </span>
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className="ml-2 inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
                 </h3>
                 <p className="text-[15px] leading-relaxed text-muted">
                   {service.description}
@@ -421,6 +421,7 @@ function ServiceCategory({
                 ) : (
                   <button
                     type="button"
+                    aria-haspopup="dialog"
                     onClick={() => setSelectedService(service)}
                     className={cardClass}
                   >
