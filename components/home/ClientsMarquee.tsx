@@ -7,6 +7,7 @@ const CLIENTS = [
   "Hulpak",
   "Nons Beauty",
   "Blackdoll Winery",
+  "Isiphile Construction",
   "Mgiftana Carwash & Lounge",
   "One Umbrella Events Solutions",
   "KUEEN",

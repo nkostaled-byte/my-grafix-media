@@ -118,6 +118,36 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "isiphile",
+    title: "Isiphile Construction",
+    client: "Isiphile Construction (Pty) Ltd",
+    category: "Design · Website",
+    description:
+      "A bold, conversion-focused website for a residential construction and renovation company in Mount Ayliff, with service categories, project photography and a quote request form.",
+    image: "/images/projects/isiphile.webp",
+    gallery: [
+      "/images/projects/isiphile-services.webp",
+      "/images/projects/isiphile-why.webp",
+      "/images/projects/isiphile-process.webp",
+    ],
+    year: "2026",
+    url: "https://isiphileconstruction.com/",
+    featured: true,
+    summary:
+      "A confident construction website that turns local homeowners into quote requests.",
+    challenge:
+      "Isiphile Construction needed a clear, credible digital home for its residential building, roofing, flooring and wall-finish services, and a simple way for homeowners to request quotes and send project photos.",
+    approach:
+      "We built a dark-and-gold branded single-page site around project photography, filterable service cards, a clear four-step process and a quote form that works on mobile.",
+    deliverables: [
+      "Website design",
+      "Service categories and filters",
+      "Project gallery",
+      "Quote request form with photo upload",
+      "Mobile-first responsive build",
+    ],
+  },
+  {
     id: "luxury-barbershop",
     title: "Luxury Barbershop",
     client: "Legacy Barber",
@@ -151,58 +181,31 @@ export const PROJECTS: Project[] = [
     id: "blackdoll-winery",
     title: "Blackdoll Winery",
     client: "Blackdoll Winery",
-    category: "Design · Digital",
+    category: "Design · Branding",
     description:
-      "A cinematic brand site for a South African winery, with wine showcase, story and enquiry flow.",
-    image: "/images/projects/blackdoll-winery.webp",
+      "A premium wine brand world with cinematic bottle mockups for Shiraz, Moscato, Merlot, Cabernet Sauvignon and Sweet Rosé, a four-wine lineup and branded print and event pieces.",
+    image: "/images/projects/blackdoll-lineup-flow.webp",
     gallery: [
-      "/images/projects/blackdoll-winery-story.webp",
-      "/images/projects/blackdoll-winery-wines.webp",
-      "/images/projects/blackdoll-winery-house.webp",
+      "/images/projects/blackdoll-shiraz-flow.webp",
+      "/images/projects/blackdoll-moscato-flow.webp",
+      "/images/projects/blackdoll-merlot-flow.webp",
+      "/images/projects/blackdoll-cabernet-flow.webp",
+      "/images/projects/blackdoll-sweet-rose-flow.webp",
     ],
     year: "2026",
     featured: true,
     summary:
-      "A dark, editorial website that gives a premium wine label room to feel collectible.",
+      "A cinematic wine brand world built around the real labels, from individual bottle photography to a premium four-wine showcase.",
     challenge:
-      "The winery needed a digital home that felt as considered as its bottles and could present the range without flattening the brand.",
+      "Blackdoll Winery needed a brand world as considered as its wine, with bottle imagery and mockups that stayed true to the real printed labels across every wine in the range.",
     approach:
-      "We built the site around large product imagery, restrained typography and a simple path from discovery to enquiry.",
+      "We photographed the real Shiraz, Moscato, Merlot, Cabernet Sauvignon and Sweet Rosé labels in rich cellar, library, vineyard and terrace settings, then carried the identity through a four-bottle lineup, business cards, a pull-up banner and an event gazebo.",
     deliverables: [
-      "Visual direction",
-      "Responsive website",
-      "Product showcase",
-      "Brand story",
-      "Enquiry flow",
-    ],
-  },
-  {
-    id: "one-umbrella-events",
-    title: "One Umbrella Events Solutions",
-    client: "One Umbrella Events Solutions",
-    category: "Digital · Enquiries",
-    description:
-      "An event infrastructure website with service showcase, gallery, theme switching and quote enquiries.",
-    image: "/images/projects/one-umbrella-events-light.webp",
-    gallery: [
-      "/images/projects/one-umbrella-events-services.webp",
-      "/images/projects/one-umbrella-events-gallery.webp",
-      "/images/projects/one-umbrella-events-about.webp",
-    ],
-    year: "2026",
-    url: "https://one-umbrella-events-solutions.mygrafixmedia.com/",
-    summary:
-      "A polished event-services site that makes complex setups feel easy to book.",
-    challenge:
-      "The business offers a wide range of event infrastructure, and the website needed to make that range feel clear rather than overwhelming.",
-    approach:
-      "We organised the offer into focused services, paired them with strong event photography and built a quote flow that captures the right details.",
-    deliverables: [
-      "Website design",
-      "Service structure",
-      "Gallery",
-      "Quote enquiry flow",
-      "Theme support",
+      "Visual identity",
+      "Wine label application",
+      "Five bottle mockups",
+      "Four-wine range lineup",
+      "Business cards, pull-up banner and gazebo branding",
     ],
   },
   {
